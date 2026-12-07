@@ -1,0 +1,167 @@
+# menu-margin
+
+True profit per dish for Egyptian restaurants.
+
+A menu price is not what a restaurant keeps. On a delivery app the price has to cover
+the app's commission, the packaging, the card fee and the 14% VAT before the food cost is
+paid, and after that the order still has to pay for rent and salaries. Most owners price a
+dish once, from the cost of the ingredients, and never re-check it per channel.
+
+This tool takes three files a restaurant already has - recipe costs, menu prices, sales -
+and answers:
+
+- what each dish actually contributes in each channel (dine-in, takeaway, delivery app);
+- which dishes lose money, and in which channel;
+- the price that would hit a target margin, per dish and channel;
+- what each channel really paid over the period;
+- which dishes to push, reprice, or drop (menu engineering).
+
+Runs on the Python standard library. No install, no account, no API key.
+
+![sample report](docs/report-preview.png)
+
+## Who it is for
+
+An owner or manager of an Egyptian restaurant that sells both in the dining room and
+through a delivery app, and wants to know where the margin goes before raising prices
+or cutting dishes. Also useful for anyone advising restaurants: accountants, POS vendors,
+food-cost consultants.
+
+## Quick start
+
+```bash
+python3 -m menu_margin demo --out out/demo          # English report
+python3 -m menu_margin demo --out out/demo --lang ar # Arabic report (RTL)
+```
+
+The demo writes `recipes.csv`, `menu.csv` and `sales.csv` with synthetic data into
+`out/demo`, then `report.html` and `dish_margins.csv`. Open the HTML in a browser.
+
+Every number in the demo is invented. The ingredient prices are plausible Egyptian
+wholesale prices in EGP for late 2026, not quotations.
+
+## Your own data
+
+`recipes.csv` - one row per ingredient line:
+
+| column | meaning |
+| --- | --- |
+| recipe | dish name, repeated on each line |
+| portions | portions the batch yields |
+| ingredient | ingredient name |
+| qty, unit | quantity in the recipe (g, kg, ml, l, tsp, tbsp, piece, dozen) |
+| pack_price, pack_qty, pack_unit | what you pay for a pack and how much is in it |
+| yield_pct | usable share after trim and cooking loss (80 = 20% lost) |
+
+`menu.csv` - one row per dish, one column per channel, price as printed on the menu (VAT included):
+
+```csv
+item,recipe,dine_in,takeaway,delivery
+Chicken shawarma plate,Chicken shawarma plate,145,145,135
+```
+
+`sales.csv` - one row per dish per channel per day:
+
+```csv
+date,item,channel,units
+2026-11-01,Chicken shawarma plate,delivery,21
+```
+
+`channels.json` - optional; without it the built-in defaults are used
+(dine-in 0% commission + 2.5% card fee, takeaway 0% + 6 EGP packaging, delivery 20% + 9 EGP packaging):
+
+```json
+{
+  "delivery": {"label": "Delivery app", "commission_pct": 20, "packaging_cost": 9,
+               "payment_fee_pct": 0, "commission_base": "food_ex_vat"}
+}
+```
+
+Then:
+
+```bash
+python3 -m menu_margin report --recipes recipes.csv --menu menu.csv --sales sales.csv \
+    --channels channels.json --restaurant "Koshary El Tahrir" --period "November 2026" --lang ar
+```
+
+Single dish, with its break-even price per channel:
+
+```bash
+python3 -m menu_margin cost --recipes recipes.csv --item "Hawawshi"
+```
+
+## The maths
+
+For a menu price `P` (VAT included), channel commission `c`, card fee `f`, packaging `k`,
+VAT rate `v`:
+
+```
+food revenue   = P / (1 + v)
+commission     = c * food revenue            (or c * P if your contract charges on the bill)
+card fee       = f * P
+net            = food revenue - commission - card fee - packaging
+contribution   = net - food cost
+margin %       = contribution / food revenue
+```
+
+Break-even price for a target margin `t`:
+
+```
+P = (packaging + food cost) / [ (1 - c - t) / (1 + v) - f ]
+```
+
+If that denominator is not positive, no price reaches the target in that channel - the
+report says `impossible` instead of inventing a number.
+
+Menu engineering uses the classic 70% rule: a dish is popular if it sells at least 70% of
+the average dish, profitable if it contributes at least the average contribution. Popular
+and profitable = star, popular and thin = plowhorse, rare and profitable = puzzle, rare and
+thin = dog.
+
+## Assumptions, and where the numbers come from
+
+- **VAT 14%.** General rate under VAT law 67 of 2016 (PwC, *Egypt - Corporate - Other taxes*,
+  reviewed 17 August 2026: https://taxsummaries.pwc.com/Egypt/Corporate/Other-taxes).
+  The Egyptian Tax Authority stated on 18 May 2025 that restaurants in malls, compounds,
+  tourist sites and airports, outlets of chains or well-known brands, restaurants serving
+  through apps or websites, and outlets charging a service fee must charge and remit VAT at
+  the 14% general rate (https://portal.eta.gov.eg/ar/news/twdh-khdw-almtam-walkafyhat-almhddt-bqrarat-wzyr-almalyt-ldrybt-alqymt-almdaft).
+  Restaurants outside those categories may be exempt under item 16 of the exemption list;
+  if you are exempt, set `vat_pct` to 0 for that channel.
+- **Commission is not published.** Talabat and the other apps set it per contract. The demo
+  uses 20%, inside the 15-25% range reported by restaurant-software vendors (Slant, February
+  2024; Menuviel, updated February 2026; an elmenus executive put the average delivery take
+  rate at 20-25% in 2021, per https://menuthere.com/en/delivery-app-commission/talabat-egypt).
+  These are vendor estimates, not official rates: put your own contract rate in
+  `channels.json`.
+- **Commission base.** Whether commission is charged on the food value before VAT or on the
+  full bill including VAT changes the result by a few percent. The default here is before VAT;
+  set `commission_base` to `total_incl_vat` if your contract charges on the bill.
+- **Food cost only.** Labour, rent, utilities, gas and delivery costs are not in the model.
+  Contribution is what those have to be paid from.
+- **Prices go stale.** Egyptian urban annual inflation was 12.7% in October 2026 (Central
+  Bank of Egypt); a food cost captured in the spring is not the food cost today. Re-run the
+  cost sheet when supplier invoices move.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+21 tests cover unit conversion, yield loss, per-channel splits, commission base, break-even
+pricing (including the impossible case), menu engineering quadrants, the P&L roll-up, CSV
+loading and report rendering.
+
+## What it does not do yet
+
+- No POS integration: it reads a CSV export. Adapters for common Egyptian POS exports are
+  the obvious next step.
+- No price elasticity: it shows the price that hits a margin, not the price customers accept.
+- No reconciliation against the app's own monthly statement, which is where commission
+  disputes get settled.
+- One currency (EGP) and one VAT rate per channel.
+
+## Licence
+
+MIT.
