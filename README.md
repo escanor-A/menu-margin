@@ -18,7 +18,7 @@ and answers:
 
 Runs on the Python standard library. No install, no account, no API key.
 
-![sample report](docs/report-preview.png)
+![sample report](docs/report-preview.jpg)
 
 ## Who it is for
 
