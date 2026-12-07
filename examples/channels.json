@@ -1,0 +1,21 @@
+{
+  "dine_in": {
+    "label": "Dine-in",
+    "commission_pct": 0,
+    "packaging_cost": 0,
+    "payment_fee_pct": 2.5
+  },
+  "takeaway": {
+    "label": "Takeaway",
+    "commission_pct": 0,
+    "packaging_cost": 6,
+    "payment_fee_pct": 2.5
+  },
+  "delivery": {
+    "label": "Delivery app",
+    "commission_pct": 20,
+    "packaging_cost": 9,
+    "payment_fee_pct": 0,
+    "commission_base": "food_ex_vat"
+  }
+}
