@@ -1,0 +1,35 @@
+recipe,portions,ingredient,qty,unit,pack_price,pack_qty,pack_unit,yield_pct
+Chicken shawarma plate,1,Chicken breast,180,g,210.0,1,kg,85
+Chicken shawarma plate,1,Baladi bread,1,piece,45.0,10,piece,100
+Chicken shawarma plate,1,Rice,90,g,42.0,1,kg,100
+Chicken shawarma plate,1,Garlic sauce,40,g,68.0,1,kg,100
+Chicken shawarma plate,1,Packaging (plate),1,piece,9.0,1,piece,100
+Beef kofta plate,1,Minced beef,200,g,420.0,1,kg,95
+Beef kofta plate,1,Rice,90,g,42.0,1,kg,100
+Beef kofta plate,1,Tahini,35,g,95.0,1,kg,100
+Beef kofta plate,1,Packaging (plate),1,piece,9.0,1,piece,100
+Grilled chicken half,1,Chicken (whole),700,g,145.0,1,kg,72
+Grilled chicken half,1,Marinade & spices,20,g,120.0,1,kg,100
+Grilled chicken half,1,Packaging (box),1,piece,11.0,1,piece,100
+Hawawshi,1,Minced beef,120,g,420.0,1,kg,95
+Hawawshi,1,Baladi bread,1,piece,45.0,10,piece,100
+Hawawshi,1,Onion & pepper,40,g,25.0,1,kg,80
+Hawawshi,1,Packaging (foil),1,piece,4.0,1,piece,100
+Koshari bowl,1,Rice,70,g,42.0,1,kg,100
+Koshari bowl,1,Lentils,50,g,58.0,1,kg,100
+Koshari bowl,1,Macaroni,40,g,32.0,1,kg,100
+Koshari bowl,1,Tomato sauce,90,g,28.0,1,kg,100
+Koshari bowl,1,Crispy onion,15,g,160.0,1,kg,100
+Koshari bowl,1,Packaging (bowl),1,piece,7.0,1,piece,100
+Fattoush salad,1,Mixed vegetables,220,g,38.0,1,kg,78
+Fattoush salad,1,Baladi bread,0.5,piece,45.0,10,piece,100
+Fattoush salad,1,Dressing,30,g,70.0,1,kg,100
+Fattoush salad,1,Packaging (bowl),1,piece,7.0,1,piece,100
+French fries,1,Frozen potatoes,200,g,55.0,1,kg,100
+French fries,1,Oil,25,ml,90.0,1,l,100
+French fries,1,Packaging (bag),1,piece,3.0,1,piece,100
+Om Ali,1,Milk,150,ml,38.0,1,l,100
+Om Ali,1,Pastry & nuts,70,g,180.0,1,kg,100
+Om Ali,1,Packaging (cup),1,piece,6.0,1,piece,100
+Soft drink,1,Can 330ml,1,piece,12.0,1,piece,100
+Soft drink,1,Packaging (cup),0.0,piece,0.0,1,piece,100

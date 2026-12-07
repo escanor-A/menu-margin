@@ -1,0 +1,811 @@
+date,item,channel,units
+2026-11-01,Chicken shawarma plate,dine_in,16
+2026-11-01,Chicken shawarma plate,takeaway,5
+2026-11-01,Chicken shawarma plate,delivery,19
+2026-11-01,Beef kofta plate,dine_in,11
+2026-11-01,Beef kofta plate,takeaway,4
+2026-11-01,Beef kofta plate,delivery,12
+2026-11-01,Grilled chicken half,dine_in,8
+2026-11-01,Grilled chicken half,takeaway,3
+2026-11-01,Grilled chicken half,delivery,10
+2026-11-01,Hawawshi,dine_in,14
+2026-11-01,Hawawshi,takeaway,4
+2026-11-01,Hawawshi,delivery,17
+2026-11-01,Koshari bowl,dine_in,19
+2026-11-01,Koshari bowl,takeaway,7
+2026-11-01,Koshari bowl,delivery,23
+2026-11-01,Fattoush salad,dine_in,7
+2026-11-01,Fattoush salad,takeaway,3
+2026-11-01,Fattoush salad,delivery,5
+2026-11-01,French fries,dine_in,22
+2026-11-01,French fries,takeaway,8
+2026-11-01,French fries,delivery,18
+2026-11-01,Om Ali,dine_in,6
+2026-11-01,Om Ali,takeaway,4
+2026-11-01,Om Ali,delivery,4
+2026-11-01,Soft drink,dine_in,26
+2026-11-01,Soft drink,takeaway,9
+2026-11-01,Soft drink,delivery,21
+2026-11-02,Chicken shawarma plate,dine_in,17
+2026-11-02,Chicken shawarma plate,takeaway,6
+2026-11-02,Chicken shawarma plate,delivery,21
+2026-11-02,Beef kofta plate,dine_in,11
+2026-11-02,Beef kofta plate,takeaway,4
+2026-11-02,Beef kofta plate,delivery,13
+2026-11-02,Grilled chicken half,dine_in,8
+2026-11-02,Grilled chicken half,takeaway,3
+2026-11-02,Grilled chicken half,delivery,10
+2026-11-02,Hawawshi,dine_in,15
+2026-11-02,Hawawshi,takeaway,5
+2026-11-02,Hawawshi,delivery,18
+2026-11-02,Koshari bowl,dine_in,21
+2026-11-02,Koshari bowl,takeaway,8
+2026-11-02,Koshari bowl,delivery,24
+2026-11-02,Fattoush salad,dine_in,8
+2026-11-02,Fattoush salad,takeaway,3
+2026-11-02,Fattoush salad,delivery,6
+2026-11-02,French fries,dine_in,24
+2026-11-02,French fries,takeaway,8
+2026-11-02,French fries,delivery,20
+2026-11-02,Om Ali,dine_in,7
+2026-11-02,Om Ali,takeaway,4
+2026-11-02,Om Ali,delivery,5
+2026-11-02,Soft drink,dine_in,28
+2026-11-02,Soft drink,takeaway,9
+2026-11-02,Soft drink,delivery,23
+2026-11-03,Chicken shawarma plate,dine_in,18
+2026-11-03,Chicken shawarma plate,takeaway,6
+2026-11-03,Chicken shawarma plate,delivery,22
+2026-11-03,Beef kofta plate,dine_in,12
+2026-11-03,Beef kofta plate,takeaway,4
+2026-11-03,Beef kofta plate,delivery,14
+2026-11-03,Grilled chicken half,dine_in,9
+2026-11-03,Grilled chicken half,takeaway,3
+2026-11-03,Grilled chicken half,delivery,11
+2026-11-03,Hawawshi,dine_in,16
+2026-11-03,Hawawshi,takeaway,5
+2026-11-03,Hawawshi,delivery,19
+2026-11-03,Koshari bowl,dine_in,22
+2026-11-03,Koshari bowl,takeaway,8
+2026-11-03,Koshari bowl,delivery,26
+2026-11-03,Fattoush salad,dine_in,8
+2026-11-03,Fattoush salad,takeaway,3
+2026-11-03,Fattoush salad,delivery,6
+2026-11-03,French fries,dine_in,25
+2026-11-03,French fries,takeaway,9
+2026-11-03,French fries,delivery,21
+2026-11-03,Om Ali,dine_in,7
+2026-11-03,Om Ali,takeaway,4
+2026-11-03,Om Ali,delivery,5
+2026-11-03,Soft drink,dine_in,30
+2026-11-03,Soft drink,takeaway,10
+2026-11-03,Soft drink,delivery,24
+2026-11-04,Chicken shawarma plate,dine_in,19
+2026-11-04,Chicken shawarma plate,takeaway,6
+2026-11-04,Chicken shawarma plate,delivery,23
+2026-11-04,Beef kofta plate,dine_in,13
+2026-11-04,Beef kofta plate,takeaway,4
+2026-11-04,Beef kofta plate,delivery,15
+2026-11-04,Grilled chicken half,dine_in,10
+2026-11-04,Grilled chicken half,takeaway,3
+2026-11-04,Grilled chicken half,delivery,12
+2026-11-04,Hawawshi,dine_in,17
+2026-11-04,Hawawshi,takeaway,5
+2026-11-04,Hawawshi,delivery,20
+2026-11-04,Koshari bowl,dine_in,23
+2026-11-04,Koshari bowl,takeaway,8
+2026-11-04,Koshari bowl,delivery,28
+2026-11-04,Fattoush salad,dine_in,8
+2026-11-04,Fattoush salad,takeaway,3
+2026-11-04,Fattoush salad,delivery,6
+2026-11-04,French fries,dine_in,26
+2026-11-04,French fries,takeaway,10
+2026-11-04,French fries,delivery,22
+2026-11-04,Om Ali,dine_in,7
+2026-11-04,Om Ali,takeaway,4
+2026-11-04,Om Ali,delivery,5
+2026-11-04,Soft drink,dine_in,32
+2026-11-04,Soft drink,takeaway,11
+2026-11-04,Soft drink,delivery,25
+2026-11-05,Chicken shawarma plate,dine_in,20
+2026-11-05,Chicken shawarma plate,takeaway,7
+2026-11-05,Chicken shawarma plate,delivery,25
+2026-11-05,Beef kofta plate,dine_in,13
+2026-11-05,Beef kofta plate,takeaway,4
+2026-11-05,Beef kofta plate,delivery,16
+2026-11-05,Grilled chicken half,dine_in,10
+2026-11-05,Grilled chicken half,takeaway,3
+2026-11-05,Grilled chicken half,delivery,12
+2026-11-05,Hawawshi,dine_in,18
+2026-11-05,Hawawshi,takeaway,6
+2026-11-05,Hawawshi,delivery,21
+2026-11-05,Koshari bowl,dine_in,25
+2026-11-05,Koshari bowl,takeaway,9
+2026-11-05,Koshari bowl,delivery,29
+2026-11-05,Fattoush salad,dine_in,9
+2026-11-05,Fattoush salad,takeaway,3
+2026-11-05,Fattoush salad,delivery,7
+2026-11-05,French fries,dine_in,28
+2026-11-05,French fries,takeaway,10
+2026-11-05,French fries,delivery,24
+2026-11-05,Om Ali,dine_in,8
+2026-11-05,Om Ali,takeaway,4
+2026-11-05,Om Ali,delivery,6
+2026-11-05,Soft drink,dine_in,34
+2026-11-05,Soft drink,takeaway,11
+2026-11-05,Soft drink,delivery,27
+2026-11-06,Chicken shawarma plate,dine_in,21
+2026-11-06,Chicken shawarma plate,takeaway,7
+2026-11-06,Chicken shawarma plate,delivery,26
+2026-11-06,Beef kofta plate,dine_in,14
+2026-11-06,Beef kofta plate,takeaway,5
+2026-11-06,Beef kofta plate,delivery,17
+2026-11-06,Grilled chicken half,dine_in,11
+2026-11-06,Grilled chicken half,takeaway,4
+2026-11-06,Grilled chicken half,delivery,13
+2026-11-06,Hawawshi,dine_in,19
+2026-11-06,Hawawshi,takeaway,6
+2026-11-06,Hawawshi,delivery,22
+2026-11-06,Koshari bowl,dine_in,26
+2026-11-06,Koshari bowl,takeaway,9
+2026-11-06,Koshari bowl,delivery,31
+2026-11-06,Fattoush salad,dine_in,9
+2026-11-06,Fattoush salad,takeaway,4
+2026-11-06,Fattoush salad,delivery,7
+2026-11-06,French fries,dine_in,30
+2026-11-06,French fries,takeaway,11
+2026-11-06,French fries,delivery,25
+2026-11-06,Om Ali,dine_in,8
+2026-11-06,Om Ali,takeaway,5
+2026-11-06,Om Ali,delivery,6
+2026-11-06,Soft drink,dine_in,35
+2026-11-06,Soft drink,takeaway,12
+2026-11-06,Soft drink,delivery,28
+2026-11-07,Chicken shawarma plate,dine_in,15
+2026-11-07,Chicken shawarma plate,takeaway,5
+2026-11-07,Chicken shawarma plate,delivery,18
+2026-11-07,Beef kofta plate,dine_in,10
+2026-11-07,Beef kofta plate,takeaway,3
+2026-11-07,Beef kofta plate,delivery,11
+2026-11-07,Grilled chicken half,dine_in,7
+2026-11-07,Grilled chicken half,takeaway,2
+2026-11-07,Grilled chicken half,delivery,9
+2026-11-07,Hawawshi,dine_in,13
+2026-11-07,Hawawshi,takeaway,4
+2026-11-07,Hawawshi,delivery,16
+2026-11-07,Koshari bowl,dine_in,18
+2026-11-07,Koshari bowl,takeaway,7
+2026-11-07,Koshari bowl,delivery,21
+2026-11-07,Fattoush salad,dine_in,7
+2026-11-07,Fattoush salad,takeaway,2
+2026-11-07,Fattoush salad,delivery,5
+2026-11-07,French fries,dine_in,20
+2026-11-07,French fries,takeaway,7
+2026-11-07,French fries,delivery,17
+2026-11-07,Om Ali,dine_in,6
+2026-11-07,Om Ali,takeaway,3
+2026-11-07,Om Ali,delivery,4
+2026-11-07,Soft drink,dine_in,25
+2026-11-07,Soft drink,takeaway,8
+2026-11-07,Soft drink,delivery,20
+2026-11-08,Chicken shawarma plate,dine_in,16
+2026-11-08,Chicken shawarma plate,takeaway,5
+2026-11-08,Chicken shawarma plate,delivery,19
+2026-11-08,Beef kofta plate,dine_in,11
+2026-11-08,Beef kofta plate,takeaway,4
+2026-11-08,Beef kofta plate,delivery,12
+2026-11-08,Grilled chicken half,dine_in,8
+2026-11-08,Grilled chicken half,takeaway,3
+2026-11-08,Grilled chicken half,delivery,10
+2026-11-08,Hawawshi,dine_in,14
+2026-11-08,Hawawshi,takeaway,4
+2026-11-08,Hawawshi,delivery,17
+2026-11-08,Koshari bowl,dine_in,19
+2026-11-08,Koshari bowl,takeaway,7
+2026-11-08,Koshari bowl,delivery,23
+2026-11-08,Fattoush salad,dine_in,7
+2026-11-08,Fattoush salad,takeaway,3
+2026-11-08,Fattoush salad,delivery,5
+2026-11-08,French fries,dine_in,22
+2026-11-08,French fries,takeaway,8
+2026-11-08,French fries,delivery,18
+2026-11-08,Om Ali,dine_in,6
+2026-11-08,Om Ali,takeaway,4
+2026-11-08,Om Ali,delivery,4
+2026-11-08,Soft drink,dine_in,26
+2026-11-08,Soft drink,takeaway,9
+2026-11-08,Soft drink,delivery,21
+2026-11-09,Chicken shawarma plate,dine_in,17
+2026-11-09,Chicken shawarma plate,takeaway,6
+2026-11-09,Chicken shawarma plate,delivery,21
+2026-11-09,Beef kofta plate,dine_in,11
+2026-11-09,Beef kofta plate,takeaway,4
+2026-11-09,Beef kofta plate,delivery,13
+2026-11-09,Grilled chicken half,dine_in,8
+2026-11-09,Grilled chicken half,takeaway,3
+2026-11-09,Grilled chicken half,delivery,10
+2026-11-09,Hawawshi,dine_in,15
+2026-11-09,Hawawshi,takeaway,5
+2026-11-09,Hawawshi,delivery,18
+2026-11-09,Koshari bowl,dine_in,21
+2026-11-09,Koshari bowl,takeaway,8
+2026-11-09,Koshari bowl,delivery,24
+2026-11-09,Fattoush salad,dine_in,8
+2026-11-09,Fattoush salad,takeaway,3
+2026-11-09,Fattoush salad,delivery,6
+2026-11-09,French fries,dine_in,24
+2026-11-09,French fries,takeaway,8
+2026-11-09,French fries,delivery,20
+2026-11-09,Om Ali,dine_in,7
+2026-11-09,Om Ali,takeaway,4
+2026-11-09,Om Ali,delivery,5
+2026-11-09,Soft drink,dine_in,28
+2026-11-09,Soft drink,takeaway,9
+2026-11-09,Soft drink,delivery,23
+2026-11-10,Chicken shawarma plate,dine_in,18
+2026-11-10,Chicken shawarma plate,takeaway,6
+2026-11-10,Chicken shawarma plate,delivery,22
+2026-11-10,Beef kofta plate,dine_in,12
+2026-11-10,Beef kofta plate,takeaway,4
+2026-11-10,Beef kofta plate,delivery,14
+2026-11-10,Grilled chicken half,dine_in,9
+2026-11-10,Grilled chicken half,takeaway,3
+2026-11-10,Grilled chicken half,delivery,11
+2026-11-10,Hawawshi,dine_in,16
+2026-11-10,Hawawshi,takeaway,5
+2026-11-10,Hawawshi,delivery,19
+2026-11-10,Koshari bowl,dine_in,22
+2026-11-10,Koshari bowl,takeaway,8
+2026-11-10,Koshari bowl,delivery,26
+2026-11-10,Fattoush salad,dine_in,8
+2026-11-10,Fattoush salad,takeaway,3
+2026-11-10,Fattoush salad,delivery,6
+2026-11-10,French fries,dine_in,25
+2026-11-10,French fries,takeaway,9
+2026-11-10,French fries,delivery,21
+2026-11-10,Om Ali,dine_in,7
+2026-11-10,Om Ali,takeaway,4
+2026-11-10,Om Ali,delivery,5
+2026-11-10,Soft drink,dine_in,30
+2026-11-10,Soft drink,takeaway,10
+2026-11-10,Soft drink,delivery,24
+2026-11-11,Chicken shawarma plate,dine_in,19
+2026-11-11,Chicken shawarma plate,takeaway,6
+2026-11-11,Chicken shawarma plate,delivery,23
+2026-11-11,Beef kofta plate,dine_in,13
+2026-11-11,Beef kofta plate,takeaway,4
+2026-11-11,Beef kofta plate,delivery,15
+2026-11-11,Grilled chicken half,dine_in,10
+2026-11-11,Grilled chicken half,takeaway,3
+2026-11-11,Grilled chicken half,delivery,12
+2026-11-11,Hawawshi,dine_in,17
+2026-11-11,Hawawshi,takeaway,5
+2026-11-11,Hawawshi,delivery,20
+2026-11-11,Koshari bowl,dine_in,23
+2026-11-11,Koshari bowl,takeaway,8
+2026-11-11,Koshari bowl,delivery,28
+2026-11-11,Fattoush salad,dine_in,8
+2026-11-11,Fattoush salad,takeaway,3
+2026-11-11,Fattoush salad,delivery,6
+2026-11-11,French fries,dine_in,26
+2026-11-11,French fries,takeaway,10
+2026-11-11,French fries,delivery,22
+2026-11-11,Om Ali,dine_in,7
+2026-11-11,Om Ali,takeaway,4
+2026-11-11,Om Ali,delivery,5
+2026-11-11,Soft drink,dine_in,32
+2026-11-11,Soft drink,takeaway,11
+2026-11-11,Soft drink,delivery,25
+2026-11-12,Chicken shawarma plate,dine_in,20
+2026-11-12,Chicken shawarma plate,takeaway,7
+2026-11-12,Chicken shawarma plate,delivery,25
+2026-11-12,Beef kofta plate,dine_in,13
+2026-11-12,Beef kofta plate,takeaway,4
+2026-11-12,Beef kofta plate,delivery,16
+2026-11-12,Grilled chicken half,dine_in,10
+2026-11-12,Grilled chicken half,takeaway,3
+2026-11-12,Grilled chicken half,delivery,12
+2026-11-12,Hawawshi,dine_in,18
+2026-11-12,Hawawshi,takeaway,6
+2026-11-12,Hawawshi,delivery,21
+2026-11-12,Koshari bowl,dine_in,25
+2026-11-12,Koshari bowl,takeaway,9
+2026-11-12,Koshari bowl,delivery,29
+2026-11-12,Fattoush salad,dine_in,9
+2026-11-12,Fattoush salad,takeaway,3
+2026-11-12,Fattoush salad,delivery,7
+2026-11-12,French fries,dine_in,28
+2026-11-12,French fries,takeaway,10
+2026-11-12,French fries,delivery,24
+2026-11-12,Om Ali,dine_in,8
+2026-11-12,Om Ali,takeaway,4
+2026-11-12,Om Ali,delivery,6
+2026-11-12,Soft drink,dine_in,34
+2026-11-12,Soft drink,takeaway,11
+2026-11-12,Soft drink,delivery,27
+2026-11-13,Chicken shawarma plate,dine_in,21
+2026-11-13,Chicken shawarma plate,takeaway,7
+2026-11-13,Chicken shawarma plate,delivery,26
+2026-11-13,Beef kofta plate,dine_in,14
+2026-11-13,Beef kofta plate,takeaway,5
+2026-11-13,Beef kofta plate,delivery,17
+2026-11-13,Grilled chicken half,dine_in,11
+2026-11-13,Grilled chicken half,takeaway,4
+2026-11-13,Grilled chicken half,delivery,13
+2026-11-13,Hawawshi,dine_in,19
+2026-11-13,Hawawshi,takeaway,6
+2026-11-13,Hawawshi,delivery,22
+2026-11-13,Koshari bowl,dine_in,26
+2026-11-13,Koshari bowl,takeaway,9
+2026-11-13,Koshari bowl,delivery,31
+2026-11-13,Fattoush salad,dine_in,9
+2026-11-13,Fattoush salad,takeaway,4
+2026-11-13,Fattoush salad,delivery,7
+2026-11-13,French fries,dine_in,30
+2026-11-13,French fries,takeaway,11
+2026-11-13,French fries,delivery,25
+2026-11-13,Om Ali,dine_in,8
+2026-11-13,Om Ali,takeaway,5
+2026-11-13,Om Ali,delivery,6
+2026-11-13,Soft drink,dine_in,35
+2026-11-13,Soft drink,takeaway,12
+2026-11-13,Soft drink,delivery,28
+2026-11-14,Chicken shawarma plate,dine_in,15
+2026-11-14,Chicken shawarma plate,takeaway,5
+2026-11-14,Chicken shawarma plate,delivery,18
+2026-11-14,Beef kofta plate,dine_in,10
+2026-11-14,Beef kofta plate,takeaway,3
+2026-11-14,Beef kofta plate,delivery,11
+2026-11-14,Grilled chicken half,dine_in,7
+2026-11-14,Grilled chicken half,takeaway,2
+2026-11-14,Grilled chicken half,delivery,9
+2026-11-14,Hawawshi,dine_in,13
+2026-11-14,Hawawshi,takeaway,4
+2026-11-14,Hawawshi,delivery,16
+2026-11-14,Koshari bowl,dine_in,18
+2026-11-14,Koshari bowl,takeaway,7
+2026-11-14,Koshari bowl,delivery,21
+2026-11-14,Fattoush salad,dine_in,7
+2026-11-14,Fattoush salad,takeaway,2
+2026-11-14,Fattoush salad,delivery,5
+2026-11-14,French fries,dine_in,20
+2026-11-14,French fries,takeaway,7
+2026-11-14,French fries,delivery,17
+2026-11-14,Om Ali,dine_in,6
+2026-11-14,Om Ali,takeaway,3
+2026-11-14,Om Ali,delivery,4
+2026-11-14,Soft drink,dine_in,25
+2026-11-14,Soft drink,takeaway,8
+2026-11-14,Soft drink,delivery,20
+2026-11-15,Chicken shawarma plate,dine_in,16
+2026-11-15,Chicken shawarma plate,takeaway,5
+2026-11-15,Chicken shawarma plate,delivery,19
+2026-11-15,Beef kofta plate,dine_in,11
+2026-11-15,Beef kofta plate,takeaway,4
+2026-11-15,Beef kofta plate,delivery,12
+2026-11-15,Grilled chicken half,dine_in,8
+2026-11-15,Grilled chicken half,takeaway,3
+2026-11-15,Grilled chicken half,delivery,10
+2026-11-15,Hawawshi,dine_in,14
+2026-11-15,Hawawshi,takeaway,4
+2026-11-15,Hawawshi,delivery,17
+2026-11-15,Koshari bowl,dine_in,19
+2026-11-15,Koshari bowl,takeaway,7
+2026-11-15,Koshari bowl,delivery,23
+2026-11-15,Fattoush salad,dine_in,7
+2026-11-15,Fattoush salad,takeaway,3
+2026-11-15,Fattoush salad,delivery,5
+2026-11-15,French fries,dine_in,22
+2026-11-15,French fries,takeaway,8
+2026-11-15,French fries,delivery,18
+2026-11-15,Om Ali,dine_in,6
+2026-11-15,Om Ali,takeaway,4
+2026-11-15,Om Ali,delivery,4
+2026-11-15,Soft drink,dine_in,26
+2026-11-15,Soft drink,takeaway,9
+2026-11-15,Soft drink,delivery,21
+2026-11-16,Chicken shawarma plate,dine_in,17
+2026-11-16,Chicken shawarma plate,takeaway,6
+2026-11-16,Chicken shawarma plate,delivery,21
+2026-11-16,Beef kofta plate,dine_in,11
+2026-11-16,Beef kofta plate,takeaway,4
+2026-11-16,Beef kofta plate,delivery,13
+2026-11-16,Grilled chicken half,dine_in,8
+2026-11-16,Grilled chicken half,takeaway,3
+2026-11-16,Grilled chicken half,delivery,10
+2026-11-16,Hawawshi,dine_in,15
+2026-11-16,Hawawshi,takeaway,5
+2026-11-16,Hawawshi,delivery,18
+2026-11-16,Koshari bowl,dine_in,21
+2026-11-16,Koshari bowl,takeaway,8
+2026-11-16,Koshari bowl,delivery,24
+2026-11-16,Fattoush salad,dine_in,8
+2026-11-16,Fattoush salad,takeaway,3
+2026-11-16,Fattoush salad,delivery,6
+2026-11-16,French fries,dine_in,24
+2026-11-16,French fries,takeaway,8
+2026-11-16,French fries,delivery,20
+2026-11-16,Om Ali,dine_in,7
+2026-11-16,Om Ali,takeaway,4
+2026-11-16,Om Ali,delivery,5
+2026-11-16,Soft drink,dine_in,28
+2026-11-16,Soft drink,takeaway,9
+2026-11-16,Soft drink,delivery,23
+2026-11-17,Chicken shawarma plate,dine_in,18
+2026-11-17,Chicken shawarma plate,takeaway,6
+2026-11-17,Chicken shawarma plate,delivery,22
+2026-11-17,Beef kofta plate,dine_in,12
+2026-11-17,Beef kofta plate,takeaway,4
+2026-11-17,Beef kofta plate,delivery,14
+2026-11-17,Grilled chicken half,dine_in,9
+2026-11-17,Grilled chicken half,takeaway,3
+2026-11-17,Grilled chicken half,delivery,11
+2026-11-17,Hawawshi,dine_in,16
+2026-11-17,Hawawshi,takeaway,5
+2026-11-17,Hawawshi,delivery,19
+2026-11-17,Koshari bowl,dine_in,22
+2026-11-17,Koshari bowl,takeaway,8
+2026-11-17,Koshari bowl,delivery,26
+2026-11-17,Fattoush salad,dine_in,8
+2026-11-17,Fattoush salad,takeaway,3
+2026-11-17,Fattoush salad,delivery,6
+2026-11-17,French fries,dine_in,25
+2026-11-17,French fries,takeaway,9
+2026-11-17,French fries,delivery,21
+2026-11-17,Om Ali,dine_in,7
+2026-11-17,Om Ali,takeaway,4
+2026-11-17,Om Ali,delivery,5
+2026-11-17,Soft drink,dine_in,30
+2026-11-17,Soft drink,takeaway,10
+2026-11-17,Soft drink,delivery,24
+2026-11-18,Chicken shawarma plate,dine_in,19
+2026-11-18,Chicken shawarma plate,takeaway,6
+2026-11-18,Chicken shawarma plate,delivery,23
+2026-11-18,Beef kofta plate,dine_in,13
+2026-11-18,Beef kofta plate,takeaway,4
+2026-11-18,Beef kofta plate,delivery,15
+2026-11-18,Grilled chicken half,dine_in,10
+2026-11-18,Grilled chicken half,takeaway,3
+2026-11-18,Grilled chicken half,delivery,12
+2026-11-18,Hawawshi,dine_in,17
+2026-11-18,Hawawshi,takeaway,5
+2026-11-18,Hawawshi,delivery,20
+2026-11-18,Koshari bowl,dine_in,23
+2026-11-18,Koshari bowl,takeaway,8
+2026-11-18,Koshari bowl,delivery,28
+2026-11-18,Fattoush salad,dine_in,8
+2026-11-18,Fattoush salad,takeaway,3
+2026-11-18,Fattoush salad,delivery,6
+2026-11-18,French fries,dine_in,26
+2026-11-18,French fries,takeaway,10
+2026-11-18,French fries,delivery,22
+2026-11-18,Om Ali,dine_in,7
+2026-11-18,Om Ali,takeaway,4
+2026-11-18,Om Ali,delivery,5
+2026-11-18,Soft drink,dine_in,32
+2026-11-18,Soft drink,takeaway,11
+2026-11-18,Soft drink,delivery,25
+2026-11-19,Chicken shawarma plate,dine_in,20
+2026-11-19,Chicken shawarma plate,takeaway,7
+2026-11-19,Chicken shawarma plate,delivery,25
+2026-11-19,Beef kofta plate,dine_in,13
+2026-11-19,Beef kofta plate,takeaway,4
+2026-11-19,Beef kofta plate,delivery,16
+2026-11-19,Grilled chicken half,dine_in,10
+2026-11-19,Grilled chicken half,takeaway,3
+2026-11-19,Grilled chicken half,delivery,12
+2026-11-19,Hawawshi,dine_in,18
+2026-11-19,Hawawshi,takeaway,6
+2026-11-19,Hawawshi,delivery,21
+2026-11-19,Koshari bowl,dine_in,25
+2026-11-19,Koshari bowl,takeaway,9
+2026-11-19,Koshari bowl,delivery,29
+2026-11-19,Fattoush salad,dine_in,9
+2026-11-19,Fattoush salad,takeaway,3
+2026-11-19,Fattoush salad,delivery,7
+2026-11-19,French fries,dine_in,28
+2026-11-19,French fries,takeaway,10
+2026-11-19,French fries,delivery,24
+2026-11-19,Om Ali,dine_in,8
+2026-11-19,Om Ali,takeaway,4
+2026-11-19,Om Ali,delivery,6
+2026-11-19,Soft drink,dine_in,34
+2026-11-19,Soft drink,takeaway,11
+2026-11-19,Soft drink,delivery,27
+2026-11-20,Chicken shawarma plate,dine_in,21
+2026-11-20,Chicken shawarma plate,takeaway,7
+2026-11-20,Chicken shawarma plate,delivery,26
+2026-11-20,Beef kofta plate,dine_in,14
+2026-11-20,Beef kofta plate,takeaway,5
+2026-11-20,Beef kofta plate,delivery,17
+2026-11-20,Grilled chicken half,dine_in,11
+2026-11-20,Grilled chicken half,takeaway,4
+2026-11-20,Grilled chicken half,delivery,13
+2026-11-20,Hawawshi,dine_in,19
+2026-11-20,Hawawshi,takeaway,6
+2026-11-20,Hawawshi,delivery,22
+2026-11-20,Koshari bowl,dine_in,26
+2026-11-20,Koshari bowl,takeaway,9
+2026-11-20,Koshari bowl,delivery,31
+2026-11-20,Fattoush salad,dine_in,9
+2026-11-20,Fattoush salad,takeaway,4
+2026-11-20,Fattoush salad,delivery,7
+2026-11-20,French fries,dine_in,30
+2026-11-20,French fries,takeaway,11
+2026-11-20,French fries,delivery,25
+2026-11-20,Om Ali,dine_in,8
+2026-11-20,Om Ali,takeaway,5
+2026-11-20,Om Ali,delivery,6
+2026-11-20,Soft drink,dine_in,35
+2026-11-20,Soft drink,takeaway,12
+2026-11-20,Soft drink,delivery,28
+2026-11-21,Chicken shawarma plate,dine_in,15
+2026-11-21,Chicken shawarma plate,takeaway,5
+2026-11-21,Chicken shawarma plate,delivery,18
+2026-11-21,Beef kofta plate,dine_in,10
+2026-11-21,Beef kofta plate,takeaway,3
+2026-11-21,Beef kofta plate,delivery,11
+2026-11-21,Grilled chicken half,dine_in,7
+2026-11-21,Grilled chicken half,takeaway,2
+2026-11-21,Grilled chicken half,delivery,9
+2026-11-21,Hawawshi,dine_in,13
+2026-11-21,Hawawshi,takeaway,4
+2026-11-21,Hawawshi,delivery,16
+2026-11-21,Koshari bowl,dine_in,18
+2026-11-21,Koshari bowl,takeaway,7
+2026-11-21,Koshari bowl,delivery,21
+2026-11-21,Fattoush salad,dine_in,7
+2026-11-21,Fattoush salad,takeaway,2
+2026-11-21,Fattoush salad,delivery,5
+2026-11-21,French fries,dine_in,20
+2026-11-21,French fries,takeaway,7
+2026-11-21,French fries,delivery,17
+2026-11-21,Om Ali,dine_in,6
+2026-11-21,Om Ali,takeaway,3
+2026-11-21,Om Ali,delivery,4
+2026-11-21,Soft drink,dine_in,25
+2026-11-21,Soft drink,takeaway,8
+2026-11-21,Soft drink,delivery,20
+2026-11-22,Chicken shawarma plate,dine_in,16
+2026-11-22,Chicken shawarma plate,takeaway,5
+2026-11-22,Chicken shawarma plate,delivery,19
+2026-11-22,Beef kofta plate,dine_in,11
+2026-11-22,Beef kofta plate,takeaway,4
+2026-11-22,Beef kofta plate,delivery,12
+2026-11-22,Grilled chicken half,dine_in,8
+2026-11-22,Grilled chicken half,takeaway,3
+2026-11-22,Grilled chicken half,delivery,10
+2026-11-22,Hawawshi,dine_in,14
+2026-11-22,Hawawshi,takeaway,4
+2026-11-22,Hawawshi,delivery,17
+2026-11-22,Koshari bowl,dine_in,19
+2026-11-22,Koshari bowl,takeaway,7
+2026-11-22,Koshari bowl,delivery,23
+2026-11-22,Fattoush salad,dine_in,7
+2026-11-22,Fattoush salad,takeaway,3
+2026-11-22,Fattoush salad,delivery,5
+2026-11-22,French fries,dine_in,22
+2026-11-22,French fries,takeaway,8
+2026-11-22,French fries,delivery,18
+2026-11-22,Om Ali,dine_in,6
+2026-11-22,Om Ali,takeaway,4
+2026-11-22,Om Ali,delivery,4
+2026-11-22,Soft drink,dine_in,26
+2026-11-22,Soft drink,takeaway,9
+2026-11-22,Soft drink,delivery,21
+2026-11-23,Chicken shawarma plate,dine_in,17
+2026-11-23,Chicken shawarma plate,takeaway,6
+2026-11-23,Chicken shawarma plate,delivery,21
+2026-11-23,Beef kofta plate,dine_in,11
+2026-11-23,Beef kofta plate,takeaway,4
+2026-11-23,Beef kofta plate,delivery,13
+2026-11-23,Grilled chicken half,dine_in,8
+2026-11-23,Grilled chicken half,takeaway,3
+2026-11-23,Grilled chicken half,delivery,10
+2026-11-23,Hawawshi,dine_in,15
+2026-11-23,Hawawshi,takeaway,5
+2026-11-23,Hawawshi,delivery,18
+2026-11-23,Koshari bowl,dine_in,21
+2026-11-23,Koshari bowl,takeaway,8
+2026-11-23,Koshari bowl,delivery,24
+2026-11-23,Fattoush salad,dine_in,8
+2026-11-23,Fattoush salad,takeaway,3
+2026-11-23,Fattoush salad,delivery,6
+2026-11-23,French fries,dine_in,24
+2026-11-23,French fries,takeaway,8
+2026-11-23,French fries,delivery,20
+2026-11-23,Om Ali,dine_in,7
+2026-11-23,Om Ali,takeaway,4
+2026-11-23,Om Ali,delivery,5
+2026-11-23,Soft drink,dine_in,28
+2026-11-23,Soft drink,takeaway,9
+2026-11-23,Soft drink,delivery,23
+2026-11-24,Chicken shawarma plate,dine_in,18
+2026-11-24,Chicken shawarma plate,takeaway,6
+2026-11-24,Chicken shawarma plate,delivery,22
+2026-11-24,Beef kofta plate,dine_in,12
+2026-11-24,Beef kofta plate,takeaway,4
+2026-11-24,Beef kofta plate,delivery,14
+2026-11-24,Grilled chicken half,dine_in,9
+2026-11-24,Grilled chicken half,takeaway,3
+2026-11-24,Grilled chicken half,delivery,11
+2026-11-24,Hawawshi,dine_in,16
+2026-11-24,Hawawshi,takeaway,5
+2026-11-24,Hawawshi,delivery,19
+2026-11-24,Koshari bowl,dine_in,22
+2026-11-24,Koshari bowl,takeaway,8
+2026-11-24,Koshari bowl,delivery,26
+2026-11-24,Fattoush salad,dine_in,8
+2026-11-24,Fattoush salad,takeaway,3
+2026-11-24,Fattoush salad,delivery,6
+2026-11-24,French fries,dine_in,25
+2026-11-24,French fries,takeaway,9
+2026-11-24,French fries,delivery,21
+2026-11-24,Om Ali,dine_in,7
+2026-11-24,Om Ali,takeaway,4
+2026-11-24,Om Ali,delivery,5
+2026-11-24,Soft drink,dine_in,30
+2026-11-24,Soft drink,takeaway,10
+2026-11-24,Soft drink,delivery,24
+2026-11-25,Chicken shawarma plate,dine_in,19
+2026-11-25,Chicken shawarma plate,takeaway,6
+2026-11-25,Chicken shawarma plate,delivery,23
+2026-11-25,Beef kofta plate,dine_in,13
+2026-11-25,Beef kofta plate,takeaway,4
+2026-11-25,Beef kofta plate,delivery,15
+2026-11-25,Grilled chicken half,dine_in,10
+2026-11-25,Grilled chicken half,takeaway,3
+2026-11-25,Grilled chicken half,delivery,12
+2026-11-25,Hawawshi,dine_in,17
+2026-11-25,Hawawshi,takeaway,5
+2026-11-25,Hawawshi,delivery,20
+2026-11-25,Koshari bowl,dine_in,23
+2026-11-25,Koshari bowl,takeaway,8
+2026-11-25,Koshari bowl,delivery,28
+2026-11-25,Fattoush salad,dine_in,8
+2026-11-25,Fattoush salad,takeaway,3
+2026-11-25,Fattoush salad,delivery,6
+2026-11-25,French fries,dine_in,26
+2026-11-25,French fries,takeaway,10
+2026-11-25,French fries,delivery,22
+2026-11-25,Om Ali,dine_in,7
+2026-11-25,Om Ali,takeaway,4
+2026-11-25,Om Ali,delivery,5
+2026-11-25,Soft drink,dine_in,32
+2026-11-25,Soft drink,takeaway,11
+2026-11-25,Soft drink,delivery,25
+2026-11-26,Chicken shawarma plate,dine_in,20
+2026-11-26,Chicken shawarma plate,takeaway,7
+2026-11-26,Chicken shawarma plate,delivery,25
+2026-11-26,Beef kofta plate,dine_in,13
+2026-11-26,Beef kofta plate,takeaway,4
+2026-11-26,Beef kofta plate,delivery,16
+2026-11-26,Grilled chicken half,dine_in,10
+2026-11-26,Grilled chicken half,takeaway,3
+2026-11-26,Grilled chicken half,delivery,12
+2026-11-26,Hawawshi,dine_in,18
+2026-11-26,Hawawshi,takeaway,6
+2026-11-26,Hawawshi,delivery,21
+2026-11-26,Koshari bowl,dine_in,25
+2026-11-26,Koshari bowl,takeaway,9
+2026-11-26,Koshari bowl,delivery,29
+2026-11-26,Fattoush salad,dine_in,9
+2026-11-26,Fattoush salad,takeaway,3
+2026-11-26,Fattoush salad,delivery,7
+2026-11-26,French fries,dine_in,28
+2026-11-26,French fries,takeaway,10
+2026-11-26,French fries,delivery,24
+2026-11-26,Om Ali,dine_in,8
+2026-11-26,Om Ali,takeaway,4
+2026-11-26,Om Ali,delivery,6
+2026-11-26,Soft drink,dine_in,34
+2026-11-26,Soft drink,takeaway,11
+2026-11-26,Soft drink,delivery,27
+2026-11-27,Chicken shawarma plate,dine_in,21
+2026-11-27,Chicken shawarma plate,takeaway,7
+2026-11-27,Chicken shawarma plate,delivery,26
+2026-11-27,Beef kofta plate,dine_in,14
+2026-11-27,Beef kofta plate,takeaway,5
+2026-11-27,Beef kofta plate,delivery,17
+2026-11-27,Grilled chicken half,dine_in,11
+2026-11-27,Grilled chicken half,takeaway,4
+2026-11-27,Grilled chicken half,delivery,13
+2026-11-27,Hawawshi,dine_in,19
+2026-11-27,Hawawshi,takeaway,6
+2026-11-27,Hawawshi,delivery,22
+2026-11-27,Koshari bowl,dine_in,26
+2026-11-27,Koshari bowl,takeaway,9
+2026-11-27,Koshari bowl,delivery,31
+2026-11-27,Fattoush salad,dine_in,9
+2026-11-27,Fattoush salad,takeaway,4
+2026-11-27,Fattoush salad,delivery,7
+2026-11-27,French fries,dine_in,30
+2026-11-27,French fries,takeaway,11
+2026-11-27,French fries,delivery,25
+2026-11-27,Om Ali,dine_in,8
+2026-11-27,Om Ali,takeaway,5
+2026-11-27,Om Ali,delivery,6
+2026-11-27,Soft drink,dine_in,35
+2026-11-27,Soft drink,takeaway,12
+2026-11-27,Soft drink,delivery,28
+2026-11-28,Chicken shawarma plate,dine_in,15
+2026-11-28,Chicken shawarma plate,takeaway,5
+2026-11-28,Chicken shawarma plate,delivery,18
+2026-11-28,Beef kofta plate,dine_in,10
+2026-11-28,Beef kofta plate,takeaway,3
+2026-11-28,Beef kofta plate,delivery,11
+2026-11-28,Grilled chicken half,dine_in,7
+2026-11-28,Grilled chicken half,takeaway,2
+2026-11-28,Grilled chicken half,delivery,9
+2026-11-28,Hawawshi,dine_in,13
+2026-11-28,Hawawshi,takeaway,4
+2026-11-28,Hawawshi,delivery,16
+2026-11-28,Koshari bowl,dine_in,18
+2026-11-28,Koshari bowl,takeaway,7
+2026-11-28,Koshari bowl,delivery,21
+2026-11-28,Fattoush salad,dine_in,7
+2026-11-28,Fattoush salad,takeaway,2
+2026-11-28,Fattoush salad,delivery,5
+2026-11-28,French fries,dine_in,20
+2026-11-28,French fries,takeaway,7
+2026-11-28,French fries,delivery,17
+2026-11-28,Om Ali,dine_in,6
+2026-11-28,Om Ali,takeaway,3
+2026-11-28,Om Ali,delivery,4
+2026-11-28,Soft drink,dine_in,25
+2026-11-28,Soft drink,takeaway,8
+2026-11-28,Soft drink,delivery,20
+2026-11-29,Chicken shawarma plate,dine_in,16
+2026-11-29,Chicken shawarma plate,takeaway,5
+2026-11-29,Chicken shawarma plate,delivery,19
+2026-11-29,Beef kofta plate,dine_in,11
+2026-11-29,Beef kofta plate,takeaway,4
+2026-11-29,Beef kofta plate,delivery,12
+2026-11-29,Grilled chicken half,dine_in,8
+2026-11-29,Grilled chicken half,takeaway,3
+2026-11-29,Grilled chicken half,delivery,10
+2026-11-29,Hawawshi,dine_in,14
+2026-11-29,Hawawshi,takeaway,4
+2026-11-29,Hawawshi,delivery,17
+2026-11-29,Koshari bowl,dine_in,19
+2026-11-29,Koshari bowl,takeaway,7
+2026-11-29,Koshari bowl,delivery,23
+2026-11-29,Fattoush salad,dine_in,7
+2026-11-29,Fattoush salad,takeaway,3
+2026-11-29,Fattoush salad,delivery,5
+2026-11-29,French fries,dine_in,22
+2026-11-29,French fries,takeaway,8
+2026-11-29,French fries,delivery,18
+2026-11-29,Om Ali,dine_in,6
+2026-11-29,Om Ali,takeaway,4
+2026-11-29,Om Ali,delivery,4
+2026-11-29,Soft drink,dine_in,26
+2026-11-29,Soft drink,takeaway,9
+2026-11-29,Soft drink,delivery,21
+2026-11-30,Chicken shawarma plate,dine_in,17
+2026-11-30,Chicken shawarma plate,takeaway,6
+2026-11-30,Chicken shawarma plate,delivery,21
+2026-11-30,Beef kofta plate,dine_in,11
+2026-11-30,Beef kofta plate,takeaway,4
+2026-11-30,Beef kofta plate,delivery,13
+2026-11-30,Grilled chicken half,dine_in,8
+2026-11-30,Grilled chicken half,takeaway,3
+2026-11-30,Grilled chicken half,delivery,10
+2026-11-30,Hawawshi,dine_in,15
+2026-11-30,Hawawshi,takeaway,5
+2026-11-30,Hawawshi,delivery,18
+2026-11-30,Koshari bowl,dine_in,21
+2026-11-30,Koshari bowl,takeaway,8
+2026-11-30,Koshari bowl,delivery,24
+2026-11-30,Fattoush salad,dine_in,8
+2026-11-30,Fattoush salad,takeaway,3
+2026-11-30,Fattoush salad,delivery,6
+2026-11-30,French fries,dine_in,24
+2026-11-30,French fries,takeaway,8
+2026-11-30,French fries,delivery,20
+2026-11-30,Om Ali,dine_in,7
+2026-11-30,Om Ali,takeaway,4
+2026-11-30,Om Ali,delivery,5
+2026-11-30,Soft drink,dine_in,28
+2026-11-30,Soft drink,takeaway,9
+2026-11-30,Soft drink,delivery,23
