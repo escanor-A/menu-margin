@@ -149,9 +149,9 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-21 tests cover unit conversion, yield loss, per-channel splits, commission base, break-even
-pricing (including the impossible case), menu engineering quadrants, the P&L roll-up, CSV
-loading and report rendering.
+47 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+base, break-even pricing (including the impossible case), menu engineering quadrants, the
+P&L roll-up, CSV loading, HTML escaping and report rendering.
 
 ## What it does not do yet
 
