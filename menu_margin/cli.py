@@ -9,6 +9,10 @@ import sys
 from datetime import datetime
 from typing import Dict, List, Optional, Sequence
 
+from .audit import Contract, audit
+from .audit_demo import write_demo_files as write_audit_demo
+from .audit_report import console_summary as audit_summary
+from .audit_report import write_audit_report, write_findings_csv
 from .channels import Channel, load_channels
 from .costing import load_recipes
 from .data import load_menu, load_sales
@@ -21,6 +25,7 @@ from .menu import (
     monthly_pnl,
 )
 from .report import ReportContext, console_summary, money, pct, write_csv, write_report
+from .statement import StatementMeta, load_mapping, load_orders, load_statement
 
 
 def default_channels() -> List[Channel]:
@@ -138,6 +143,58 @@ def cmd_cost(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    out_dir = args.out or "out/audit"
+    extra_notes: List[str] = []
+    if args.demo:
+        paths = write_audit_demo(out_dir)
+        statement_path = paths["statement"]
+        orders_path = paths["orders"]
+        contract = Contract.from_json(paths["contract"])
+        meta = StatementMeta.from_json(paths["meta"])
+        extra_notes.append(
+            "Synthetic demo data was written to %s - every order, bill and deduction is invented."
+            % os.path.abspath(out_dir)
+        )
+    else:
+        missing = [name for name in ("statement", "orders", "contract")
+                   if not getattr(args, name)]
+        if missing:
+            print("--%s is required unless you pass --demo" % ", --".join(missing), file=sys.stderr)
+            return 2
+        statement_path = args.statement
+        orders_path = args.orders
+        contract = Contract.from_json(args.contract)
+        meta = StatementMeta.from_json(args.meta) if args.meta else StatementMeta()
+
+    statement_map = load_mapping(args.map) if args.map else None
+    orders_map = load_mapping(args.orders_map) if args.orders_map else None
+    statement = load_statement(statement_path, statement_map)
+    orders = load_orders(orders_path, orders_map)
+    today = None
+    if args.today:
+        try:
+            today = datetime.strptime(args.today, "%Y-%m-%d").date()
+        except ValueError:
+            print("--today must be YYYY-MM-DD", file=sys.stderr)
+            return 2
+
+    result = audit(statement, orders, contract, meta=meta, today=today)
+    result.notes.extend(extra_notes)
+    period = args.period or meta.period or "period in the statement"
+    restaurant = args.restaurant or "Restaurant"
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    html_path = write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at)
+    csv_path = write_findings_csv(out_dir, result, args.lang)
+    print(audit_summary(result, args.lang, restaurant, period))
+    print("")
+    print("report:   %s" % os.path.abspath(html_path))
+    print("findings: %s" % os.path.abspath(csv_path))
+    if args.json:
+        print(json.dumps(result.as_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="menu_margin", description="True profit per dish for Egyptian restaurants.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -172,6 +229,26 @@ def build_parser() -> argparse.ArgumentParser:
     cost.add_argument("--price", type=float, help="show the margin at this menu price")
     cost.add_argument("--target-margin", type=float, default=15.0)
     cost.set_defaults(func=cmd_cost)
+
+    aud = sub.add_parser(
+        "audit",
+        help="check the delivery app's monthly statement against your contract and your own log",
+    )
+    aud.add_argument("--statement", help="the app's statement export (CSV)")
+    aud.add_argument("--orders", help="your own order log (CSV)")
+    aud.add_argument("--contract", help="contract.json with your commission rate and terms")
+    aud.add_argument("--meta", help="statement-meta.json: statement date, remitted total, remitted on")
+    aud.add_argument("--map", help="JSON mapping of statement columns when the names are unusual")
+    aud.add_argument("--orders-map", help="JSON mapping of order log columns")
+    aud.add_argument("--demo", action="store_true",
+                     help="write synthetic statement, log and contract, then audit those")
+    aud.add_argument("--out", help="output directory (default out/audit)")
+    aud.add_argument("--restaurant", default="", help="name shown on the report")
+    aud.add_argument("--period", default="", help="period label, e.g. November 2026")
+    aud.add_argument("--today", help="YYYY-MM-DD; the day the deadline is measured from")
+    aud.add_argument("--lang", choices=("en", "ar"), default="en", help="report language")
+    aud.add_argument("--json", action="store_true", help="also print the findings as JSON")
+    aud.set_defaults(func=cmd_audit)
     return parser
 
 
