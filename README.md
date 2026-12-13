@@ -14,7 +14,9 @@ and answers:
 - which dishes lose money, and in which channel;
 - the price that would hit a target margin, per dish and channel;
 - what each channel really paid over the period;
-- which dishes to push, reprice, or drop (menu engineering).
+- which dishes to push, reprice, or drop (menu engineering);
+- whether the delivery app's monthly statement actually paid what the contract says it
+  should, order by order, before the five-day objection window closes.
 
 Runs on the Python standard library. No install, no account, no API key.
 
@@ -90,6 +92,93 @@ Single dish, with its break-even price per channel:
 python3 -m menu_margin cost --recipes recipes.csv --item "Hawawshi"
 ```
 
+## Auditing the delivery app's statement
+
+Talabat's restaurant terms for Egypt say the app sends a Summary Report within five
+business days of month end, and that the restaurant has five business days from that date
+to object before the report and its invoice are deemed approved (clause 5.4). The money
+then arrives within ten business days of the tenth of the following month (clause 5.5).
+Five days is not long to check a month of orders by hand, which is why most restaurants
+sign the report and move on.
+
+`audit` does the check from two files the restaurant already has: the statement export
+from the partner portal, and its own order log from the POS.
+
+```bash
+python3 -m menu_margin audit --demo --out out/audit              # synthetic statement and log
+python3 -m menu_margin audit --demo --out out/audit --lang ar    # Arabic report
+```
+
+On your own files:
+
+```bash
+python3 -m menu_margin audit \
+    --statement statement.csv --orders orders.csv \
+    --contract contract.json --meta statement-meta.json \
+    --restaurant "Koshary El Tahrir" --period "November 2026" --lang ar
+```
+
+It recomputes commission from the contract rate, rebuilds the net payout from the
+statement's own line items, matches every statement line against the order log, and
+reports what it finds:
+
+| check | what it means |
+| --- | --- |
+| commission above the contract | the rate charged on an order is higher than the rate in the agreement, including commission taken on cancelled and refunded orders |
+| duplicate order | the same order appears twice in the statement, so its deductions were taken twice |
+| order not in your log | the statement charges you for an order your own log has never seen: another branch, or a phantom |
+| order missing from the statement | you cooked and delivered it and there is no line for it |
+| unexplained deduction | the statement's own line items add up to more than the net it pays |
+| payment fee above the contract | PSP or bank charges higher than the agreement |
+| refund larger than the bill | a refund bigger than what the customer paid |
+| negative net | the order costs you money and comes out of the next payout |
+| remittance short or late | the bank transfer against the statement total, and against the date the terms set |
+| objection window | the last day to dispute, counted in business days, because a closed window means the report is approved as it stands |
+
+Findings are ranked worst first, in `findings.csv` and in the HTML report, with the order
+id as it appears in the statement so it can be searched in the app's portal.
+
+`contract.json` - the terms in your agreement, not the app's published rate, because
+there is no published rate:
+
+```json
+{
+  "label": "talabat (my branch)",
+  "commission_pct": 20,
+  "commission_base": "total_incl_vat",
+  "psp_fee_pct": 0,
+  "app_retains_delivery_fee": false,
+  "tolerance": 1,
+  "review_business_days": 5,
+  "payment_business_days": 10,
+  "payment_anchor_day": 10,
+  "holidays": ["2026-12-06"]
+}
+```
+
+`statement-meta.json` - optional; without it the deadline and the remittance cannot be
+checked:
+
+```json
+{
+  "period": "November 2026",
+  "statement_date": "2026-12-03",
+  "remitted_total": 12519.0,
+  "remitted_on": "2026-12-24"
+}
+```
+
+Column names differ between apps, branches and months, so the reader looks for common
+names (`Total`, `Commission`, `Net Payout`, `Order ID`, the Arabic equivalents, and
+semicolon-separated exports) and takes `--map columns.json` when yours are unusual:
+
+```json
+{"order_id": "Ref", "gross": "Bill", "commission": "Our cut"}
+```
+
+A tolerance of 1 EGP per order is the default, so rounding does not produce a finding.
+Nothing here talks to the app: it reads the two files you give it.
+
 ## The maths
 
 For a menu price `P` (VAT included), channel commission `c`, card fee `f`, packaging `k`,
@@ -149,17 +238,21 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-47 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+118 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
-P&L roll-up, CSV loading, HTML escaping and report rendering.
+P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
+(comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
+counting on Egypt's Friday-Saturday weekend, every audit check, the objection deadline and
+the remittance date, and both language variants of the audit report.
 
 ## What it does not do yet
 
 - No POS integration: it reads a CSV export. Adapters for common Egyptian POS exports are
   the obvious next step.
 - No price elasticity: it shows the price that hits a margin, not the price customers accept.
-- No reconciliation against the app's own monthly statement, which is where commission
-  disputes get settled.
+- The audit reads a CSV export, not the partner portal itself: no login, no scraping.
+- No reconciliation of the statement against the bank credit advice line by line; the
+  remittance check compares one total.
 - One currency (EGP) and one VAT rate per channel.
 
 ## Licence
