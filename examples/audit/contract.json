@@ -1,0 +1,13 @@
+{
+  "label": "talabat (synthetic)",
+  "commission_pct": 20.0,
+  "commission_base": "total_incl_vat",
+  "psp_fee_pct": 0.0,
+  "vat_pct": 14.0,
+  "app_retains_delivery_fee": false,
+  "tolerance": 1.0,
+  "review_business_days": 5,
+  "payment_business_days": 10,
+  "payment_anchor_day": 10,
+  "holidays": []
+}
