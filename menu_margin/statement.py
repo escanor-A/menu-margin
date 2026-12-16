@@ -289,9 +289,13 @@ def load_statement(path: str, mapping: Optional[Mapping[str, str]] = None) -> Li
     return lines
 
 
-def load_orders(path: str, mapping: Optional[Mapping[str, str]] = None) -> Dict[str, OrderLine]:
-    """Read the restaurant's own order log, keyed by order id. Later rows for the
-    same order id are ignored: a log with repeated lines is still one order."""
+def load_orders(path: str, mapping: Optional[Mapping[str, str]] = None,
+                item_level: bool = False) -> Dict[str, OrderLine]:
+    """Read the restaurant's own order log, keyed by order id.
+
+    A log exported one row per order is read as it is. A log exported one row per
+    item repeats the order id, so `item_level=True` adds those rows up into the
+    order total instead of keeping the first one."""
     mapping = mapping or {}
     orders: Dict[str, OrderLine] = {}
     fh, reader = _reader(path)
@@ -313,6 +317,16 @@ def load_orders(path: str, mapping: Optional[Mapping[str, str]] = None) -> Dict[
             if total is None:
                 raise StatementError("%s: total is required on every row" % where)
             if order_id in orders:
+                if not item_level:
+                    continue
+                previous = orders[order_id]
+                orders[order_id] = OrderLine(
+                    order_id=order_id,
+                    total=previous.total + total,
+                    status=previous.status,
+                    date=previous.date,
+                    row=previous.row,
+                )
                 continue
             orders[order_id] = OrderLine(
                 order_id=order_id,
