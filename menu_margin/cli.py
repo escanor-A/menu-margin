@@ -187,8 +187,10 @@ def cmd_audit(args: argparse.Namespace) -> int:
     period = args.period or meta.period or "period in the statement"
     restaurant = args.restaurant or "Restaurant"
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
-    html_path = write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at,
-                                   print_ready=args.print_ready)
+    html_path = write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at)
+    if args.print_ready:
+        write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at,
+                           print_ready=True)
     csv_path = write_findings_csv(out_dir, result, args.lang)
     print(audit_summary(result, args.lang, restaurant, period))
     print("")
