@@ -8,7 +8,7 @@ import unittest
 from datetime import date
 
 from menu_margin.audit import Contract, audit
-from menu_margin.audit_report import render_html
+from menu_margin.audit_report import describe, render_html
 from menu_margin.bank import CreditLine, default_window, load_credits, match_payout
 from menu_margin.statement import OrderLine, StatementError, StatementLine, StatementMeta, load_orders
 
@@ -165,6 +165,15 @@ class PayoutFindings(unittest.TestCase):
         payload = self.base(credits=[credit(20, 240.0)]).as_dict()
         self.assertIsNotNone(payload["payout"])
         self.assertEqual(payload["payout"]["matched_total"], 240.0)
+
+
+class Wording(unittest.TestCase):
+    def test_commission_on_a_cancelled_order_says_why(self):
+        statement = [line("A1", 100.0, 20.0, status="cancelled", refund=100.0)]
+        result = audit(statement, {"A1": OrderLine("A1", 100.0)}, CONTRACT)
+        finding = [f for f in result.findings if f.kind == "commission_overcharge"][0]
+        self.assertIn("cancelled", describe(finding, "en"))
+        self.assertIn("ملغي", describe(finding, "ar"))
 
 
 class ItemLevelLogs(unittest.TestCase):
