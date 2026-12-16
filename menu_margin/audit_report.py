@@ -97,6 +97,7 @@ LABELS = {
         "sum_bills": "bills: %s   commission charged: %s   contract gives: %s",
         "sum_net": "net the statement pays: %s   net the contract implies: %s   unexplained: %s",
         "sum_due": "payment due: %s",
+        "sum_bank": "bank credits matched: %s   statement says: %s   difference: %s   (%s match)",
         "sum_note": "note: %s",
         "severity": {"high": "HIGH", "medium": "MEDIUM", "low": "LOW"},
     },
@@ -161,6 +162,7 @@ LABELS = {
         "sum_bills": "فواتير: %s   عمولة اتخصمت: %s   والتعاقد بيقول: %s",
         "sum_net": "الصافي اللي الكشف بيدفعه: %s   والصافي حسب التعاقد: %s   الفرق: %s",
         "sum_due": "التحويل مستحق: %s",
+        "sum_bank": "التحويلات المطابقة: %s   والكشف بيقول: %s   الفرق: %s   (%s)",
         "sum_note": "ملاحظة: %s",
         "severity": {"high": "خطير", "medium": "متوسط", "low": "بسيط"},
     },
@@ -176,11 +178,31 @@ KIND_LABELS = {
     "psp_overcharge": ("Payment fee above the contract", "رسوم دفع زيادة"),
     "unknown_order": ("Order not in your log", "أوردر مش عندك"),
     "status_mismatch": ("Status disagrees with your log", "الحالة مختلفة عن سجلك"),
+    "payout_missing": (
+        "no bank credit matches the {expected} the statement says it pays (looked from {start} to {end})",
+        "مفيش تحويل بنكي مطابق لـ{expected} اللي الكشف بيقوله (بين {start} و{end})",
+    ),
+    "payout_partial": (
+        "the credits add up to {charged}, the statement says {expected}",
+        "التحويلات مجموعها {charged} والكشف بيقول {expected}",
+    ),
+    "payout_overpaid": (
+        "the credits add up to {charged}, more than the statement's {expected}",
+        "التحويلات مجموعها {charged} أكتر من {expected} اللي في الكشف",
+    ),
+    "credit_unmatched": (
+        "a {amount} credit on {date} matches nothing in the statement",
+        "تحويل {amount} يوم {date} مش مطابق لحاجة في الكشف",
+    ),
     "review_deadline_passed": ("Objection window closed", "مدة الاعتراض خلصت"),
     "payout_late": ("Remittance late", "التحويل اتأخر"),
     "negative_net": ("Negative net on an order", "صافي سالب على أوردر"),
     "commission_undercharge": ("Commission below the contract", "عمولة أقل من التعاقد"),
     "unexplained_credit": ("Credit the statement does not explain", "زيادة مش مفسرة"),
+    "payout_missing": ("No matching bank credit", "مفيش تحويل بنكي مطابق"),
+    "payout_partial": ("Bank credit short of the statement", "التحويل ناقص عن الكشف"),
+    "payout_overpaid": ("Bank credit above the statement", "التحويل أكتر من الكشف"),
+    "credit_unmatched": ("Bank credit with no statement line", "تحويل مش تابع لحاجة"),
 }
 
 DETAIL_TEMPLATES = {
@@ -235,6 +257,22 @@ DETAIL_TEMPLATES = {
     "payout_late": (
         "remitted {remitted_on}, due {due}",
         "التحويل يوم {remitted_on} والمستحق {due}",
+    ),
+    "payout_missing": (
+        "no bank credit matches the {expected} the statement says it pays (looked from {start} to {end})",
+        "مفيش تحويل بنكي مطابق لـ{expected} اللي الكشف بيقوله (بين {start} و{end})",
+    ),
+    "payout_partial": (
+        "the credits add up to {charged}, the statement says {expected}",
+        "التحويلات مجموعها {charged} والكشف بيقول {expected}",
+    ),
+    "payout_overpaid": (
+        "the credits add up to {charged}, more than the statement's {expected}",
+        "التحويلات مجموعها {charged} أكتر من {expected} اللي في الكشف",
+    ),
+    "credit_unmatched": (
+        "a {amount} credit on {date} matches nothing in the statement",
+        "تحويل {amount} يوم {date} مش مطابق لحاجة في الكشف",
     ),
     "review_deadline_passed": (
         "the deadline was {deadline}; under the terms the report is deemed approved",
@@ -302,6 +340,10 @@ def console_summary(result: AuditResult, lang: str = "en", restaurant: str = "",
             lines.append(L["deadline_sub"] % (result.deadline.isoformat(), result.days_left))
         if result.payment_due:
             lines.append(L["sum_due"] % result.payment_due.isoformat())
+    if result.payout is not None:
+        lines.append(L["sum_bank"] % (
+            money(result.payout.total), money(result.payout.expected),
+            money(result.payout.difference), result.payout.method))
     for note in result.notes:
         lines.append(L["sum_note"] % note)
     return "\n".join(lines)
@@ -331,7 +373,7 @@ def _card(label: str, value: str, sub: str) -> str:
 
 
 def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "en",
-                generated_at: str = "") -> str:
+                generated_at: str = "", print_mode: bool = False) -> str:
     lang = _lang(lang)
     L = LABELS[lang]
     rtl = lang == "ar"
@@ -432,6 +474,16 @@ def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "
     footer_items = "".join("<li>%s</li>" % html.escape(n) for n in L["footer"])
     direction = ' dir="rtl" lang="ar"' if rtl else ""
 
+    print_css = ""
+    if print_mode:
+        print_css = """
+@page{size:A4;margin:12mm}
+body{background:#fff}
+.wrap{padding:0;max-width:none}
+section,.card,table{break-inside:avoid;page-break-inside:avoid}
+section{box-shadow:none}
+.cards{grid-template-columns:repeat(2,1fr)}
+"""
     return """<!doctype html>
 <html%(dir)s>
 <head>
@@ -440,6 +492,7 @@ def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "
 <title>%(title)s</title>
 <style>%(css)s
 .tag.high,.tag.loss{color:#b42318;border-color:#f3b7b2;background:#fdf2f1}
+%(print_css)s
 </style>
 </head>
 <body>
@@ -480,6 +533,7 @@ def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "
         "dir": direction,
         "title": html.escape(L["title"]),
         "css": CSS,
+        "print_css": print_css,
         "subtitle": html.escape(L["subtitle"] % (restaurant or "-", period or "-")),
         "generated": html.escape(L["generated"]),
         "when": html.escape(generated_at),
@@ -509,10 +563,14 @@ def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "
 
 
 def write_audit_report(out_dir: str, result: AuditResult, restaurant: str, period: str,
-                       lang: str = "en", generated_at: str = "") -> str:
+                       lang: str = "en", generated_at: str = "",
+                       print_ready: bool = False) -> str:
+    """Write the report. `print_ready` lays the same page out for A4, so the
+    browser's Print to PDF gives a clean document without a PDF library."""
     os.makedirs(out_dir, exist_ok=True)
-    name = "audit-report-ar.html" if _lang(lang) == "ar" else "audit-report.html"
+    base = "audit-report-ar" if _lang(lang) == "ar" else "audit-report"
+    name = base + ("-print.html" if print_ready else ".html")
     path = os.path.join(out_dir, name)
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(render_html(result, restaurant, period, lang, generated_at))
+        fh.write(render_html(result, restaurant, period, lang, generated_at, print_ready))
     return path
