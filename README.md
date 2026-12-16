@@ -168,6 +168,24 @@ checked:
 }
 ```
 
+`bank.csv` - optional; the credit advice or the account statement, so the payout is checked
+against money that actually arrived instead of the app's own total:
+
+```csv
+Date,Description,Credit
+2026-12-22,talabat transfer,12519.00
+```
+
+The matcher looks for the credit, or up to three credits, that add up to the statement's
+net inside the sixty days after the statement date (`--credit-window` changes that),
+because a negative order or a device charge is sometimes netted off a second transfer. If
+the money only arrives in pieces, the pieces are matched and the gap is reported as a
+short credit. A transfer after the date the terms set is reported as late.
+
+`--orders-level items` reads a POS export that repeats the order id on every item row and
+adds those rows up into one order total. `--print-ready` writes a second, A4 layout of the
+report so Print to PDF from the browser gives a clean document without a PDF library.
+
 Column names differ between apps, branches and months, so the reader looks for common
 names (`Total`, `Commission`, `Net Payout`, `Order ID`, the Arabic equivalents, and
 semicolon-separated exports) and takes `--map columns.json` when yours are unusual:
@@ -238,21 +256,21 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-118 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+142 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
 counting on Egypt's Friday-Saturday weekend, every audit check, the objection deadline and
-the remittance date, and both language variants of the audit report.
+the remittance date, bank credit matching (single, split, short, late and unmatched), the
+print layout, and both language variants of the audit report.
 
 ## What it does not do yet
 
-- No POS integration: it reads a CSV export. Adapters for common Egyptian POS exports are
-  the obvious next step.
+- No POS integration: it reads a CSV export, either one row per order or one row per item.
 - No price elasticity: it shows the price that hits a margin, not the price customers accept.
 - The audit reads a CSV export, not the partner portal itself: no login, no scraping.
-- No reconciliation of the statement against the bank credit advice line by line; the
-  remittance check compares one total.
+- The bank match works on the statement total, not per order: it can say the transfer is
+  short, not which orders the shortfall belongs to.
 - One currency (EGP) and one VAT rate per channel.
 
 ## Licence
