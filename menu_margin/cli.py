@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import Dict, List, Optional, Sequence
 
 from .audit import Contract, audit
+from .bank import load_credits
 from .audit_demo import write_demo_files as write_audit_demo
 from .audit_report import console_summary as audit_summary
 from .audit_report import write_audit_report, write_findings_csv
@@ -170,7 +171,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
     statement_map = load_mapping(args.map) if args.map else None
     orders_map = load_mapping(args.orders_map) if args.orders_map else None
     statement = load_statement(statement_path, statement_map)
-    orders = load_orders(orders_path, orders_map)
+    orders = load_orders(orders_path, orders_map, item_level=(args.orders_level == "items"))
+    credits = load_credits(args.bank, load_mapping(args.bank_map) if args.bank_map else None) if args.bank else ()
     today = None
     if args.today:
         try:
@@ -179,12 +181,14 @@ def cmd_audit(args: argparse.Namespace) -> int:
             print("--today must be YYYY-MM-DD", file=sys.stderr)
             return 2
 
-    result = audit(statement, orders, contract, meta=meta, today=today)
+    result = audit(statement, orders, contract, meta=meta, today=today,
+                   credits=credits, credit_window_days=args.credit_window)
     result.notes.extend(extra_notes)
     period = args.period or meta.period or "period in the statement"
     restaurant = args.restaurant or "Restaurant"
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
-    html_path = write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at)
+    html_path = write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at,
+                                   print_ready=args.print_ready)
     csv_path = write_findings_csv(out_dir, result, args.lang)
     print(audit_summary(result, args.lang, restaurant, period))
     print("")
@@ -240,6 +244,14 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("--meta", help="statement-meta.json: statement date, remitted total, remitted on")
     aud.add_argument("--map", help="JSON mapping of statement columns when the names are unusual")
     aud.add_argument("--orders-map", help="JSON mapping of order log columns")
+    aud.add_argument("--orders-level", choices=("orders", "items"), default="orders",
+                     help="'orders' if the log has one row per order, 'items' to add item rows up")
+    aud.add_argument("--bank", help="bank export with the credits that should contain the payout")
+    aud.add_argument("--bank-map", help="JSON mapping of bank columns")
+    aud.add_argument("--credit-window", type=int, default=60,
+                     help="days after the statement date to look for the bank credit (default 60)")
+    aud.add_argument("--print-ready", action="store_true",
+                     help="also write an A4 layout for printing to PDF")
     aud.add_argument("--demo", action="store_true",
                      help="write synthetic statement, log and contract, then audit those")
     aud.add_argument("--out", help="output directory (default out/audit)")
