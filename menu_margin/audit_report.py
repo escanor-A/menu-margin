@@ -292,16 +292,27 @@ def kind_label(kind: str, lang: str) -> str:
     return pair[1] if _lang(lang) == "ar" else pair[0]
 
 
+CANCELLED_TEMPLATE = (
+    "commission {charged} on a {gross} order the statement marks {status}; "
+    "nothing was delivered, so the contract gives 0.00",
+    "عمولة {charged} على أوردر بـ{gross} والكشف بيقول إنه {status}؛ "
+    "مفيش حاجة اتسلمت فالمفروض 0.00",
+)
+
+
 def describe(finding: Finding, lang: str) -> str:
     """One plain sentence about what happened on this order."""
     index = 1 if _lang(lang) == "ar" else 0
     template = DETAIL_TEMPLATES.get(finding.kind, ("{kind}", "{kind}"))[index]
+    if (finding.kind == "commission_overcharge"
+            and finding.params.get("status") in ("cancelled", "refunded", "partial_refund")):
+        template = CANCELLED_TEMPLATE[index]
     values = dict(finding.params)
     values.setdefault("kind", kind_label(finding.kind, lang))
     for key in ("charged", "expected", "gross", "refund", "net", "commission"):
         if key in values and isinstance(values[key], (int, float)):
             values[key] = money(float(values[key]))
-    for key in ("statement", "log"):
+    for key in ("statement", "log", "status"):
         if key in values:
             values[key] = STATUS_LABELS[_lang(lang)].get(str(values[key]), str(values[key]))
     return template.format(**values)
