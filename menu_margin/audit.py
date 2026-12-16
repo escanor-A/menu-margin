@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from .bank import CreditLine, PayoutMatch, default_window, match_payout
 from .statement import (
     CANCELLED,
     DELIVERED,
@@ -39,6 +40,8 @@ SEVERITY_ORDER = {"high": 3, "medium": 2, "low": 1}
 # Kinds that mean the restaurant is owed money, in the order a person should
 # deal with them.
 KIND_ORDER = (
+    "payout_missing",
+    "payout_partial",
     "duplicate_order",
     "missing_order",
     "unexplained_deduction",
@@ -53,6 +56,8 @@ KIND_ORDER = (
     "negative_net",
     "commission_undercharge",
     "unexplained_credit",
+    "payout_overpaid",
+    "credit_unmatched",
 )
 
 
@@ -255,6 +260,7 @@ class AuditResult:
     days_left: Optional[int] = None
     meta: StatementMeta = field(default_factory=StatementMeta)
     notes: List[str] = field(default_factory=list)
+    payout: Optional[PayoutMatch] = None
 
     @property
     def at_stake(self) -> float:
@@ -290,6 +296,7 @@ class AuditResult:
             "payment_due": self.payment_due.isoformat() if self.payment_due else None,
             "days_left": self.days_left,
             "findings": [f.as_dict() for f in self.sorted_findings()],
+            "payout": self.payout.as_dict() if self.payout else None,
             "notes": list(self.notes),
         }
 
@@ -300,6 +307,8 @@ def audit(
     contract: Contract,
     meta: Optional[StatementMeta] = None,
     today: Optional[date] = None,
+    credits: Sequence[CreditLine] = (),
+    credit_window_days: int = 60,
 ) -> AuditResult:
     """Check the statement against the contract and the restaurant's own log."""
     meta = meta or StatementMeta()
@@ -555,6 +564,72 @@ def audit(
                 },
             ))
 
+    payout: Optional[PayoutMatch] = None
+    if credits:
+        window = default_window(meta.statement_date, credit_window_days)
+        payout = match_payout(totals["net_stated"], credits,
+                              earliest=window[0], latest=window[1], tolerance=tol)
+        if payout.method == "none":
+            findings.append(Finding(
+                kind="payout_missing",
+                order_id="",
+                amount=max(totals["net_stated"], 0.0),
+                severity="high",
+                params={
+                    "expected": round(totals["net_stated"], 2),
+                    "start": window[0].isoformat() if window[0] else "-",
+                    "end": window[1].isoformat() if window[1] else "-",
+                },
+            ))
+        elif payout.difference < -tol:
+            findings.append(Finding(
+                kind="payout_partial",
+                order_id="",
+                amount=-payout.difference,
+                severity="high",
+                params={
+                    "charged": round(payout.total, 2),
+                    "expected": round(totals["net_stated"], 2),
+                },
+            ))
+        elif payout.difference > tol:
+            findings.append(Finding(
+                kind="payout_overpaid",
+                order_id="",
+                amount=payout.difference,
+                severity="low",
+                params={
+                    "charged": round(payout.total, 2),
+                    "expected": round(totals["net_stated"], 2),
+                },
+            ))
+        for credit in payout.unused:
+            findings.append(Finding(
+                kind="credit_unmatched",
+                order_id="",
+                amount=credit.amount,
+                severity="low",
+                params={
+                    "amount": round(credit.amount, 2),
+                    "date": credit.date.isoformat() if credit.date else "-",
+                },
+                row=credit.row,
+            ))
+        if (payment_due is not None and payout.last_date is not None
+                and payout.last_date > payment_due
+                and meta.remitted_on is None):
+            findings.append(Finding(
+                kind="payout_late",
+                order_id="",
+                amount=0.0,
+                severity="medium",
+                params={
+                    "remitted_on": payout.last_date.isoformat(),
+                    "due": payment_due.isoformat(),
+                    "days": business_days_between(payment_due, payout.last_date, contract.holidays),
+                },
+            ))
+
     notes: List[str] = []
     if not any(line.net_stated is not None for line in statement):
         notes.append("The statement has no net column, so the payout was rebuilt from its own "
@@ -577,4 +652,5 @@ def audit(
         days_left=days_left,
         meta=meta,
         notes=notes,
+        payout=payout,
     )
