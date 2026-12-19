@@ -27,6 +27,8 @@ from .menu import (
 )
 from .report import ReportContext, console_summary, money, pct, write_csv, write_report
 from .statement import StatementMeta, load_mapping, load_orders, load_statement
+from .trend import (build_trend, console_trend, load_manifest, write_demo_trend,
+                    write_trend_csv, write_trend_report)
 
 
 def default_channels() -> List[Channel]:
@@ -201,6 +203,38 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_trend(args: argparse.Namespace) -> int:
+    out_dir = args.out or "out/trend"
+    if args.demo:
+        manifest_path = write_demo_trend(out_dir, args.lang)
+        months = load_manifest(manifest_path)
+        contract = Contract.from_json(os.path.join(out_dir, "month-1", "contract.json"))
+    else:
+        if not args.manifest or not args.contract:
+            print("--manifest and --contract are required unless you pass --demo", file=sys.stderr)
+            return 2
+        months = load_manifest(args.manifest)
+        contract = Contract.from_json(args.contract)
+    today = None
+    if args.today:
+        try:
+            today = datetime.strptime(args.today, "%Y-%m-%d").date()
+        except ValueError:
+            print("--today must be YYYY-MM-DD", file=sys.stderr)
+            return 2
+    result = build_trend(months, contract, today)
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    html_path = write_trend_report(out_dir, result, args.restaurant, args.lang, generated_at)
+    csv_path = write_trend_csv(out_dir, result)
+    print(console_trend(result, args.lang, args.restaurant))
+    print("")
+    print("report: %s" % os.path.abspath(html_path))
+    print("csv:    %s" % os.path.abspath(csv_path))
+    if args.json:
+        print(json.dumps(result.as_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="menu_margin", description="True profit per dish for Egyptian restaurants.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -263,6 +297,17 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("--lang", choices=("en", "ar"), default="en", help="report language")
     aud.add_argument("--json", action="store_true", help="also print the findings as JSON")
     aud.set_defaults(func=cmd_audit)
+
+    tr = sub.add_parser("trend", help="audit several months with the same contract and compare them")
+    tr.add_argument("--manifest", help="months.json listing each month's statement, orders and meta")
+    tr.add_argument("--contract", help="contract.json shared by every month")
+    tr.add_argument("--demo", action="store_true", help="write three synthetic months and compare those")
+    tr.add_argument("--out", help="output directory (default out/trend)")
+    tr.add_argument("--restaurant", default="", help="name shown on the report")
+    tr.add_argument("--today", help="YYYY-MM-DD; the day deadlines are measured from")
+    tr.add_argument("--lang", choices=("en", "ar"), default="en", help="report language")
+    tr.add_argument("--json", action="store_true", help="also print the months as JSON")
+    tr.set_defaults(func=cmd_trend)
     return parser
 
 
