@@ -42,9 +42,9 @@ STATEMENT_FIELDS = [
 ORDER_FIELDS = ["order_id", "date", "status", "total"]
 
 
-def _orders(rng: random.Random, count: int) -> List[Dict[str, object]]:
+def _orders(rng: random.Random, count: int, start: date = date(2026, 11, 1)) -> List[Dict[str, object]]:
     orders: List[Dict[str, object]] = []
-    day = date(2026, 11, 1)
+    day = start
     for i in range(1, count + 1):
         day = day + timedelta(days=1) if i % 9 == 0 else day
         gross = round(rng.choice([145, 168, 190, 212, 240, 275, 310, 355, 420, 485])
@@ -59,10 +59,11 @@ def _orders(rng: random.Random, count: int) -> List[Dict[str, object]]:
     return orders
 
 
-def build_demo(seed: int = 7, count: int = 60) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], Dict[str, object]]:
+def build_demo(seed: int = 7, count: int = 60, start: date = date(2026, 11, 1),
+               period: str = "November 2026 (synthetic)") -> Tuple[List[Dict[str, object]], List[Dict[str, object]], Dict[str, object]]:
     """Return (statement rows, order-log rows, meta)."""
     rng = random.Random(seed)
-    log = _orders(rng, count)
+    log = _orders(rng, count, start)
     statement: List[Dict[str, object]] = []
 
     for order in log:
@@ -178,14 +179,25 @@ def build_demo(seed: int = 7, count: int = 60) -> Tuple[List[Dict[str, object]],
     # round deduction nobody explained.
     stated_total = sum(float(row["net_payout"]) for row in statement)
     meta = dict(DEMO_META)
+    meta["period"] = period
+    meta["statement_date"] = _statement_date(start).isoformat()
     meta["remitted_total"] = round(stated_total - 1200.0, 2)
     meta["note"] = "synthetic: the bank transfer is 1,200 EGP below the statement total"
     return statement, log_rows, meta
 
 
-def write_demo_files(out_dir: str, seed: int = 7, count: int = 60) -> Dict[str, str]:
+def _statement_date(start: date) -> date:
+    """Statements arrive in the first days of the following month."""
+    year = start.year + (1 if start.month == 12 else 0)
+    month = 1 if start.month == 12 else start.month + 1
+    return date(year, month, 3)
+
+
+def write_demo_files(out_dir: str, seed: int = 7, count: int = 60,
+                     start: date = date(2026, 11, 1),
+                     period: str = "November 2026 (synthetic)") -> Dict[str, str]:
     os.makedirs(out_dir, exist_ok=True)
-    statement, log_rows, meta = build_demo(seed=seed, count=count)
+    statement, log_rows, meta = build_demo(seed=seed, count=count, start=start, period=period)
 
     statement_path = os.path.join(out_dir, "statement.csv")
     with open(statement_path, "w", newline="", encoding="utf-8") as fh:
