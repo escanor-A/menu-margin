@@ -16,7 +16,9 @@ and answers:
 - what each channel really paid over the period;
 - which dishes to push, reprice, or drop (menu engineering);
 - whether the delivery app's monthly statement actually paid what the contract says it
-  should, order by order, before the five-day objection window closes.
+  should, order by order, before the five-day objection window closes;
+- whether that gap is growing, by auditing several months with the same contract and
+  reading them side by side.
 
 Runs on the Python standard library. No install, no account, no API key.
 
@@ -197,6 +199,42 @@ semicolon-separated exports) and takes `--map columns.json` when yours are unusu
 A tolerance of 1 EGP per order is the default, so rounding does not produce a finding.
 Nothing here talks to the app: it reads the two files you give it.
 
+## Several months at once
+
+One statement answers "was this month paid right". Three answer "is the app drifting":
+the effective commission rate creeping above the contract rate, the money at stake
+growing, the objection window missed again. `trend` runs the same audit on a list of
+months and puts them in one table.
+
+```bash
+python3 -m menu_margin trend --demo --out out/trend              # three synthetic months
+python3 -m menu_margin trend --demo --out out/trend --lang ar
+```
+
+On your own months, a manifest points at each month's files:
+
+```json
+{
+  "months": [
+    {"label": "October 2026", "statement": "oct/statement.csv", "orders": "oct/orders.csv",
+     "meta": "oct/statement-meta.json"},
+    {"label": "November 2026", "statement": "nov/statement.csv", "orders": "nov/orders.csv",
+     "meta": "nov/statement-meta.json"}
+  ]
+}
+```
+
+```bash
+python3 -m menu_margin trend --manifest months.json --contract contract.json \
+    --restaurant "Koshary El Tahrir" --lang ar
+```
+
+Each row carries the month's bills, the commission charged against the rate the contract
+allows, the money at stake and its share of the bills, the objection deadline and whether
+the transfer was matched. The page opens with what the months say together: the rate drift
+from the first month to the last, whether the gap is growing, and how many objection
+windows have already closed. `trend.csv` has the same rows for a spreadsheet.
+
 ## The maths
 
 For a menu price `P` (VAT included), channel commission `c`, card fee `f`, packaging `k`,
@@ -256,7 +294,7 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-143 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+164 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
