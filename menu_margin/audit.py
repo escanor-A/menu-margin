@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from .allocate import Allocation, allocate_gap
 from .bank import CreditLine, PayoutMatch, default_window, match_payout
 from .statement import (
     CANCELLED,
@@ -42,6 +43,7 @@ SEVERITY_ORDER = {"high": 3, "medium": 2, "low": 1}
 KIND_ORDER = (
     "payout_missing",
     "payout_partial",
+    "gap_subset",
     "duplicate_order",
     "missing_order",
     "unexplained_deduction",
@@ -58,6 +60,7 @@ KIND_ORDER = (
     "unexplained_credit",
     "payout_overpaid",
     "credit_unmatched",
+    "gap_pro_rata",
 )
 
 
@@ -261,6 +264,7 @@ class AuditResult:
     meta: StatementMeta = field(default_factory=StatementMeta)
     notes: List[str] = field(default_factory=list)
     payout: Optional[PayoutMatch] = None
+    allocation: Optional[Allocation] = None
 
     @property
     def at_stake(self) -> float:
@@ -297,6 +301,7 @@ class AuditResult:
             "days_left": self.days_left,
             "findings": [f.as_dict() for f in self.sorted_findings()],
             "payout": self.payout.as_dict() if self.payout else None,
+            "allocation": self.allocation.as_dict() if self.allocation else None,
             "notes": list(self.notes),
         }
 
@@ -509,7 +514,9 @@ def audit(
 
     totals["difference"] = totals["net_expected"] - totals["net_stated"]
 
-    if meta.remitted_total is not None:
+    # The bank is better evidence than a number typed into a meta file, so when
+    # credits were supplied the remittance is checked against them instead.
+    if meta.remitted_total is not None and not credits:
         short = totals["net_stated"] - meta.remitted_total
         if short > tol:
             findings.append(Finding(
@@ -565,6 +572,7 @@ def audit(
             ))
 
     payout: Optional[PayoutMatch] = None
+    allocation: Optional[Allocation] = None
     if credits:
         window = default_window(meta.statement_date, credit_window_days)
         payout = match_payout(totals["net_stated"], credits,
@@ -582,16 +590,43 @@ def audit(
                 },
             ))
         elif payout.difference < -tol:
+            short = -payout.difference
             findings.append(Finding(
                 kind="payout_partial",
                 order_id="",
-                amount=-payout.difference,
+                amount=short,
                 severity="high",
                 params={
                     "charged": round(payout.total, 2),
                     "expected": round(totals["net_stated"], 2),
                 },
             ))
+            allocation = allocate_gap(statement, short, tolerance=tol)
+            if allocation.method == "subset":
+                findings.append(Finding(
+                    kind="gap_subset",
+                    order_id="",
+                    amount=0.0,
+                    severity="high",
+                    params={
+                        "orders": ", ".join(allocation.orders),
+                        "count": len(allocation.orders),
+                        "gap": round(short, 2),
+                        "residual": round(allocation.residual, 2),
+                    },
+                ))
+            elif allocation.method == "pro_rata":
+                findings.append(Finding(
+                    kind="gap_pro_rata",
+                    order_id="",
+                    amount=0.0,
+                    severity="medium",
+                    params={
+                        "orders": ", ".join(o for o, _, _ in allocation.top(3)),
+                        "count": len(allocation.shares),
+                        "gap": round(short, 2),
+                    },
+                ))
         elif payout.difference > tol:
             findings.append(Finding(
                 kind="payout_overpaid",
@@ -653,4 +688,5 @@ def audit(
         meta=meta,
         notes=notes,
         payout=payout,
+        allocation=allocation,
     )
