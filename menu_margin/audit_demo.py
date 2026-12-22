@@ -175,14 +175,16 @@ def build_demo(seed: int = 7, count: int = 60, start: date = date(2026, 11, 1),
             item["status"] = "delivered"
         log_rows.append(item)
 
-    # What the app actually sent to the bank: the statement's own total, less a
-    # round deduction nobody explained.
+    # What the app actually sent to the bank: the statement's own total, less one
+    # order it dropped. That is the case the allocation can name exactly.
     stated_total = sum(float(row["net_payout"]) for row in statement)
+    dropped = statement[len(statement) // 2]
     meta = dict(DEMO_META)
     meta["period"] = period
     meta["statement_date"] = _statement_date(start).isoformat()
-    meta["remitted_total"] = round(stated_total - 1200.0, 2)
-    meta["note"] = "synthetic: the bank transfer is 1,200 EGP below the statement total"
+    meta["remitted_total"] = round(stated_total - float(dropped["net_payout"]), 2)
+    meta["note"] = ("synthetic: the bank transfer is exactly one order (%s) below the "
+                    "statement total" % dropped["order_id"])
     return statement, log_rows, meta
 
 
