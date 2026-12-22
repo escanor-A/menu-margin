@@ -98,7 +98,15 @@ LABELS = {
         "sum_net": "net the statement pays: %s   net the contract implies: %s   unexplained: %s",
         "sum_due": "payment due: %s",
         "sum_bank": "bank credits matched: %s   statement says: %s   difference: %s   (%s match)",
+        "sum_gap_subset": "the missing %s matches these orders exactly: %s",
+        "sum_gap_pro": "the missing %s is spread over the month; biggest shares: %s",
         "sum_note": "note: %s",
+        "gap_title": "Where the missing money belongs",
+        "gap_subset": "The gap matches these orders exactly. Quote their ids in the dispute: the app's own numbers named them.",
+        "gap_pro_rata": "No set of up to three orders adds up to the gap, so it is spread over the month in proportion to each order's net. This is an allocation, not evidence: use it to see which orders carry the weight, not as proof.",
+        "gap_order": "Order",
+        "gap_net": "Net",
+        "gap_share": "Share of the gap",
         "severity": {"high": "HIGH", "medium": "MEDIUM", "low": "LOW"},
     },
     "ar": {
@@ -163,7 +171,15 @@ LABELS = {
         "sum_net": "الصافي اللي الكشف بيدفعه: %s   والصافي حسب التعاقد: %s   الفرق: %s",
         "sum_due": "التحويل مستحق: %s",
         "sum_bank": "التحويلات المطابقة: %s   والكشف بيقول: %s   الفرق: %s   (%s)",
+        "sum_gap_subset": "الناقص %s مطابق للأوردرات دي بالظبط: %s",
+        "sum_gap_pro": "الناقص %s متوزع على الشهر؛ أكبر الأنصبة: %s",
         "sum_note": "ملاحظة: %s",
+        "gap_title": "الفلوس الناقصة تابعة لمين",
+        "gap_subset": "النقص مطابق للأوردرات دي بالظبط. اذكر أرقامها في الاعتراض: حساب التطبيق نفسه هو اللي طلعها.",
+        "gap_pro_rata": "مفيش لحد تلات أوردرات مجموعهم يساوي النقص، فاتوزع على الشهر بنسبة صافي كل أوردر. ده توزيع مش دليل: استخدمه تشوف مين شايل التقيل، مش كإثبات.",
+        "gap_order": "الأوردر",
+        "gap_net": "الصافي",
+        "gap_share": "نصيبه من النقص",
         "severity": {"high": "خطير", "medium": "متوسط", "low": "بسيط"},
     },
 }
@@ -194,6 +210,14 @@ KIND_LABELS = {
         "a {amount} credit on {date} matches nothing in the statement",
         "تحويل {amount} يوم {date} مش مطابق لحاجة في الكشف",
     ),
+    "gap_subset": (
+        "the missing {gap} is exactly {orders}",
+        "الناقص {gap} هو بالظبط الأوردر {orders}",
+    ),
+    "gap_pro_rata": (
+        "no set of up to three orders adds up to the missing {gap}, so it is spread over {count} orders in proportion to their net; this is an allocation, not evidence",
+        "مفيش لحد تلات أوردرات مجموعهم يساوي الناقص {gap}، فاتوزع على {count} أوردر بنسبة صافي كل واحد؛ ده توزيع مش دليل",
+    ),
     "review_deadline_passed": ("Objection window closed", "مدة الاعتراض خلصت"),
     "payout_late": ("Remittance late", "التحويل اتأخر"),
     "negative_net": ("Negative net on an order", "صافي سالب على أوردر"),
@@ -203,6 +227,8 @@ KIND_LABELS = {
     "payout_partial": ("Bank credit short of the statement", "التحويل ناقص عن الكشف"),
     "payout_overpaid": ("Bank credit above the statement", "التحويل أكتر من الكشف"),
     "credit_unmatched": ("Bank credit with no statement line", "تحويل مش تابع لحاجة"),
+    "gap_subset": ("Orders that explain the shortfall", "أوردرات بتفسر النقص"),
+    "gap_pro_rata": ("Shortfall spread over the month", "النقص موزع على الشهر"),
 }
 
 DETAIL_TEMPLATES = {
@@ -274,6 +300,14 @@ DETAIL_TEMPLATES = {
         "a {amount} credit on {date} matches nothing in the statement",
         "تحويل {amount} يوم {date} مش مطابق لحاجة في الكشف",
     ),
+    "gap_subset": (
+        "the missing {gap} is exactly {orders}",
+        "الناقص {gap} هو بالظبط الأوردر {orders}",
+    ),
+    "gap_pro_rata": (
+        "no set of up to three orders adds up to the missing {gap}, so it is spread over {count} orders in proportion to their net; this is an allocation, not evidence",
+        "مفيش لحد تلات أوردرات مجموعهم يساوي الناقص {gap}، فاتوزع على {count} أوردر بنسبة صافي كل واحد؛ ده توزيع مش دليل",
+    ),
     "review_deadline_passed": (
         "the deadline was {deadline}; under the terms the report is deemed approved",
         "المدة خلصت يوم {deadline}؛ حسب الشروط الكشف بيتعتبر مقبول",
@@ -309,7 +343,7 @@ def describe(finding: Finding, lang: str) -> str:
         template = CANCELLED_TEMPLATE[index]
     values = dict(finding.params)
     values.setdefault("kind", kind_label(finding.kind, lang))
-    for key in ("charged", "expected", "gross", "refund", "net", "commission"):
+    for key in ("charged", "expected", "gross", "refund", "net", "commission", "gap"):
         if key in values and isinstance(values[key], (int, float)):
             values[key] = money(float(values[key]))
     for key in ("statement", "log", "status"):
@@ -355,6 +389,13 @@ def console_summary(result: AuditResult, lang: str = "en", restaurant: str = "",
         lines.append(L["sum_bank"] % (
             money(result.payout.total), money(result.payout.expected),
             money(result.payout.difference), result.payout.method))
+    if result.allocation is not None:
+        if result.allocation.evidence:
+            lines.append(L["sum_gap_subset"] % (
+                money(result.allocation.gap), ", ".join(result.allocation.orders)))
+        else:
+            top = ", ".join("%s %s" % (o, money(s)) for o, _, s in result.allocation.top(3))
+            lines.append(L["sum_gap_pro"] % (money(result.allocation.gap), top))
     for note in result.notes:
         lines.append(L["sum_note"] % note)
     return "\n".join(lines)
@@ -476,6 +517,27 @@ def render_html(result: AuditResult, restaurant: str, period: str, lang: str = "
         cal_section = ('<section><h2>%s</h2><table><thead><tr><th></th><th></th><th></th></tr></thead>'
                        '<tbody>%s</tbody></table></section>' % (html.escape(L["cal_title"]), cal_html))
 
+    gap_section = ""
+    if result.allocation is not None and result.allocation.shares:
+        allocation = result.allocation
+        if allocation.evidence:
+            intro = L["gap_subset"]
+            rows = allocation.shares
+        else:
+            intro = L["gap_pro_rata"]
+            rows = allocation.top(15)
+        gap_rows = "".join(
+            '<tr><td dir="ltr">%s</td><td>%s</td><td>%s</td></tr>' % (
+                html.escape(order_id), money(net), money(share))
+            for order_id, net, share in rows)
+        gap_section = (
+            '<section><h2>%s</h2><p class="hint">%s</p>'
+            '<table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+            '<tbody>%s</tbody></table></section>' % (
+                html.escape(L["gap_title"]), html.escape(intro),
+                html.escape(L["gap_order"]), html.escape(L["gap_net"]),
+                html.escape(L["gap_share"]), gap_rows))
+
     notes_section = ""
     if result.notes:
         items = "".join("<li>%s</li>" % html.escape(n) for n in result.notes)
@@ -503,6 +565,7 @@ section{box-shadow:none}
 <title>%(title)s</title>
 <style>%(css)s
 .tag.high,.tag.loss{color:#b42318;border-color:#f3b7b2;background:#fdf2f1}
+table td:last-child,table th:last-child{white-space:normal;text-align:start;min-width:220px}
 %(print_css)s
 </style>
 </head>
@@ -531,6 +594,7 @@ section{box-shadow:none}
 <p class="hint">%(num_hint)s</p>
 <table><tbody>%(num_html)s</tbody></table>
 </section>
+%(gap_section)s
 %(cal_section)s
 %(notes_section)s
 <footer>
@@ -567,6 +631,7 @@ section{box-shadow:none}
         "num_hint": html.escape(L["num_hint"]),
         "num_html": num_html,
         "cal_section": cal_section,
+        "gap_section": gap_section,
         "notes_section": notes_section,
         "footer_title": html.escape(L["footer_title"]),
         "footer_items": footer_items,
