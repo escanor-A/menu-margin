@@ -184,6 +184,12 @@ because a negative order or a device charge is sometimes netted off a second tra
 the money only arrives in pieces, the pieces are matched and the gap is reported as a
 short credit. A transfer after the date the terms set is reported as late.
 
+When the transfer is short, the report says which orders the shortfall belongs to. If a
+few orders add up to the gap exactly, their ids are named: those are the ones to quote in
+the dispute, because the app's own arithmetic produced them. If no set of up to three
+orders adds up to it, the gap is spread over the month in proportion to each order's net,
+and the report says plainly that this is an allocation, not evidence.
+
 `--orders-level items` reads a POS export that repeats the order id on every item row and
 adds those rows up into one order total. `--print-ready` writes a second, A4 layout of the
 report so Print to PDF from the browser gives a clean document without a PDF library.
@@ -294,7 +300,7 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-164 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+183 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
@@ -307,8 +313,9 @@ print layout, and both language variants of the audit report.
 - No POS integration: it reads a CSV export, either one row per order or one row per item.
 - No price elasticity: it shows the price that hits a margin, not the price customers accept.
 - The audit reads a CSV export, not the partner portal itself: no login, no scraping.
-- The bank match works on the statement total, not per order: it can say the transfer is
-  short, not which orders the shortfall belongs to.
+- Attributing a shortfall is only proof when a few orders add up to it exactly. The
+  proportional split is an allocation: it points at orders, it does not prove anything
+  about them.
 - One currency (EGP) and one VAT rate per channel.
 
 ## Licence
