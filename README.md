@@ -193,6 +193,22 @@ and the report says plainly that this is an allocation, not evidence.
 `--orders-level items` reads a POS export that repeats the order id on every item row and
 adds those rows up into one order total. `--print-ready` writes a second, A4 layout of the
 report so Print to PDF from the browser gives a clean document without a PDF library.
+`--summary` writes a one-page A4 sheet: the four headline numbers, the five worst findings
+and the deadline, made for printing and handing to the accountant.
+
+`presets/` holds starting column maps, because the first ten minutes of using this are
+spent matching column names:
+
+| file | use |
+| --- | --- |
+| `presets/orders-one-row.json` | one row per order, English headers |
+| `presets/orders-item-lines.json` | one row per item; use with `--orders-level items` |
+| `presets/orders-arabic.json` | Arabic headers, as Egyptian POS exports often write them |
+| `presets/statement-english.json` | a statement export using the app's own wording |
+
+Copy one, change the right-hand names to match your file, and pass it with `--orders-map`
+or `--map`. They are examples of the shape, not claims about a particular vendor's
+export.
 
 Column names differ between apps, branches and months, so the reader looks for common
 names (`Total`, `Commission`, `Net Payout`, `Order ID`, the Arabic equivalents, and
@@ -300,7 +316,7 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-183 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+192 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
@@ -310,7 +326,8 @@ print layout, and both language variants of the audit report.
 
 ## What it does not do yet
 
-- No POS integration: it reads a CSV export, either one row per order or one row per item.
+- No POS integration: it reads a CSV export, either one row per order or one row per item,
+  with a column map you write or start from one in `presets/`.
 - No price elasticity: it shows the price that hits a margin, not the price customers accept.
 - The audit reads a CSV export, not the partner portal itself: no login, no scraping.
 - Attributing a shortfall is only proof when a few orders add up to it exactly. The
