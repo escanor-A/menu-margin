@@ -14,6 +14,7 @@ from .bank import load_credits
 from .audit_demo import write_demo_files as write_audit_demo
 from .audit_report import console_summary as audit_summary
 from .audit_report import write_audit_report, write_findings_csv
+from .summary import write_summary_sheet
 from .channels import Channel, load_channels
 from .costing import load_recipes
 from .data import load_menu, load_sales
@@ -193,6 +194,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
     if args.print_ready:
         write_audit_report(out_dir, result, restaurant, period, args.lang, generated_at,
                            print_ready=True)
+    if args.summary:
+        write_summary_sheet(out_dir, result, restaurant, period, args.lang, generated_at)
     csv_path = write_findings_csv(out_dir, result, args.lang)
     print(audit_summary(result, args.lang, restaurant, period))
     print("")
@@ -286,6 +289,8 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("--bank-map", help="JSON mapping of bank columns")
     aud.add_argument("--credit-window", type=int, default=60,
                      help="days after the statement date to look for the bank credit (default 60)")
+    aud.add_argument("--summary", action="store_true",
+                     help="also write a one-page A4 summary for the owner or the accountant")
     aud.add_argument("--print-ready", action="store_true",
                      help="also write an A4 layout for printing to PDF")
     aud.add_argument("--demo", action="store_true",
