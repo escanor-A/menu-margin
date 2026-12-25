@@ -1,0 +1,7 @@
+{
+  "_comment": "One row per order, English headers. Copy this and change the right-hand names to match your export.",
+  "order_id": "Order ID",
+  "total": "Total",
+  "status": "Status",
+  "date": "Date"
+}

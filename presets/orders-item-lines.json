@@ -1,0 +1,6 @@
+{
+  "_comment": "One row per item, so the order id repeats. Use with --orders-level items.",
+  "order_id": "Order No",
+  "total": "Item Total",
+  "date": "Business Date"
+}

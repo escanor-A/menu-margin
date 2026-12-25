@@ -1,0 +1,7 @@
+{
+  "_comment": "Arabic headers, as Egyptian POS exports often write them.",
+  "order_id": "رقم الفاتورة",
+  "total": "الإجمالي",
+  "status": "الحالة",
+  "date": "التاريخ"
+}

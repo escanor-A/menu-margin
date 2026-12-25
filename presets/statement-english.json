@@ -1,0 +1,10 @@
+{
+  "_comment": "A statement export with the app's own wording. Use with --map.",
+  "order_id": "Order ID",
+  "gross": "Total Order Value",
+  "commission": "Commission",
+  "status": "Order Status",
+  "net": "Net Payout",
+  "refund": "Refund",
+  "psp_fee": "PSP Fees"
+}
