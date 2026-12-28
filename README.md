@@ -22,8 +22,6 @@ and answers:
 
 Runs on the Python standard library. No install, no account, no API key.
 
-شرح الكود سطر بسطر بالمصري: [`SHARH-AR.md`](SHARH-AR.md).
-
 ![sample report](docs/report-preview.jpg)
 
 ## Who it is for
@@ -196,7 +194,12 @@ and the report says plainly that this is an allocation, not evidence.
 adds those rows up into one order total. `--print-ready` writes a second, A4 layout of the
 report so Print to PDF from the browser gives a clean document without a PDF library.
 `--summary` writes a one-page A4 sheet: the four headline numbers, the five worst findings
-and the deadline, made for printing and handing to the accountant.
+and the deadline, made for printing and handing to the accountant. `--letter` writes the
+dispute itself: a subject line, the amount, each problem with its order ids and its
+sentence, the clause that gives you the right to object, the deadline, and what you are
+asking for, in English or Arabic, as text and as HTML. Pass `--app-address` with the
+support address from the partner portal; the letter leaves a line for it rather than
+inventing one.
 
 `presets/` holds starting column maps, because the first ten minutes of using this are
 spent matching column names:
@@ -318,7 +321,7 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-192 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+203 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
