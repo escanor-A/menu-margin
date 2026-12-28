@@ -14,6 +14,7 @@ from .bank import load_credits
 from .audit_demo import write_demo_files as write_audit_demo
 from .audit_report import console_summary as audit_summary
 from .audit_report import write_audit_report, write_findings_csv
+from .dispute import write_letter
 from .summary import write_summary_sheet
 from .channels import Channel, load_channels
 from .costing import load_recipes
@@ -151,7 +152,9 @@ def cmd_audit(args: argparse.Namespace) -> int:
     out_dir = args.out or "out/audit"
     extra_notes: List[str] = []
     if args.demo:
-        paths = write_audit_demo(out_dir)
+        demo_period = ("نوفمبر 2026 (بيانات تجريبية)" if args.lang == "ar"
+                       else "November 2026 (synthetic)")
+        paths = write_audit_demo(out_dir, period=demo_period)
         statement_path = paths["statement"]
         orders_path = paths["orders"]
         contract = Contract.from_json(paths["contract"])
@@ -196,6 +199,12 @@ def cmd_audit(args: argparse.Namespace) -> int:
                            print_ready=True)
     if args.summary:
         write_summary_sheet(out_dir, result, restaurant, period, args.lang, generated_at)
+    if args.letter:
+        letter = write_letter(out_dir, result, restaurant, period, args.lang,
+                              contract.label, args.app_address)
+        print("")
+        print(letter["subject"])
+        print("letter:  %s" % os.path.abspath(letter["text"]))
     csv_path = write_findings_csv(out_dir, result, args.lang)
     print(audit_summary(result, args.lang, restaurant, period))
     print("")
@@ -289,6 +298,10 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("--bank-map", help="JSON mapping of bank columns")
     aud.add_argument("--credit-window", type=int, default=60,
                      help="days after the statement date to look for the bank credit (default 60)")
+    aud.add_argument("--letter", action="store_true",
+                     help="also write the dispute letter (text and HTML) with the order ids filled in")
+    aud.add_argument("--app-address", default="",
+                     help="the support address from the partner portal, for the letter's first line")
     aud.add_argument("--summary", action="store_true",
                      help="also write a one-page A4 summary for the owner or the accountant")
     aud.add_argument("--print-ready", action="store_true",
