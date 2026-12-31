@@ -14,7 +14,9 @@ from .bank import load_credits
 from .audit_demo import write_demo_files as write_audit_demo
 from .audit_report import console_summary as audit_summary
 from .audit_report import write_audit_report, write_findings_csv
+from .batch import run_batch, scan_folder
 from .dispute import write_letter
+from .phonescript import write_call_script
 from .summary import write_summary_sheet
 from .channels import Channel, load_channels
 from .costing import load_recipes
@@ -199,6 +201,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
                            print_ready=True)
     if args.summary:
         write_summary_sheet(out_dir, result, restaurant, period, args.lang, generated_at)
+    if args.call_script:
+        write_call_script(out_dir, result, restaurant, period, args.lang)
     if args.letter:
         letter = write_letter(out_dir, result, restaurant, period, args.lang,
                               contract.label, args.app_address)
@@ -244,6 +248,35 @@ def cmd_trend(args: argparse.Namespace) -> int:
     print("csv:    %s" % os.path.abspath(csv_path))
     if args.json:
         print(json.dumps(result.as_dict(), indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_batch(args: argparse.Namespace) -> int:
+    out_dir = args.out or "out/batch"
+    contract = Contract.from_json(args.contract)
+    today = None
+    if args.today:
+        try:
+            today = datetime.strptime(args.today, "%Y-%m-%d").date()
+        except ValueError:
+            print("--today must be YYYY-MM-DD", file=sys.stderr)
+            return 2
+    found = scan_folder(args.dir)
+    if not found.months:
+        print("no month in %s has both a %s and a %s file" % (args.dir, "*.statement.csv",
+                                                              "*.orders.csv"), file=sys.stderr)
+        for label in found.unpaired:
+            print("  unpaired: %s" % label, file=sys.stderr)
+        return 2
+    generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+    done = run_batch(found, contract, out_dir, args.lang, today, args.restaurant, generated_at)
+    print("months audited: %d" % len(done.months))
+    for month in done.months:
+        print("  %s" % month.label)
+    for label in done.unpaired:
+        print("  unpaired, not checked: %s" % label)
+    print("")
+    print("files: %d written under %s" % (len(done.written), os.path.abspath(out_dir)))
     return 0
 
 
@@ -298,6 +331,8 @@ def build_parser() -> argparse.ArgumentParser:
     aud.add_argument("--bank-map", help="JSON mapping of bank columns")
     aud.add_argument("--credit-window", type=int, default=60,
                      help="days after the statement date to look for the bank credit (default 60)")
+    aud.add_argument("--call-script", action="store_true",
+                     help="also write the phone script: total, three items, what to ask, the deadline")
     aud.add_argument("--letter", action="store_true",
                      help="also write the dispute letter (text and HTML) with the order ids filled in")
     aud.add_argument("--app-address", default="",
@@ -326,6 +361,16 @@ def build_parser() -> argparse.ArgumentParser:
     tr.add_argument("--lang", choices=("en", "ar"), default="en", help="report language")
     tr.add_argument("--json", action="store_true", help="also print the months as JSON")
     tr.set_defaults(func=cmd_trend)
+
+    ba = sub.add_parser("batch", help="audit every month in a folder and write the overview")
+    ba.add_argument("--dir", required=True,
+                    help="folder with <label>.statement.csv / .orders.csv / .meta.json / .bank.csv")
+    ba.add_argument("--contract", required=True, help="contract.json shared by every month")
+    ba.add_argument("--out", help="output directory (default out/batch)")
+    ba.add_argument("--restaurant", default="", help="name shown on the reports")
+    ba.add_argument("--today", help="YYYY-MM-DD; the day deadlines are measured from")
+    ba.add_argument("--lang", choices=("en", "ar"), default="en", help="report language")
+    ba.set_defaults(func=cmd_batch)
     return parser
 
 
