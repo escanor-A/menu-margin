@@ -194,8 +194,9 @@ and the report says plainly that this is an allocation, not evidence.
 adds those rows up into one order total. `--print-ready` writes a second, A4 layout of the
 report so Print to PDF from the browser gives a clean document without a PDF library.
 `--summary` writes a one-page A4 sheet: the four headline numbers, the five worst findings
-and the deadline, made for printing and handing to the accountant. `--letter` writes the
-dispute itself: a subject line, the amount, each problem with its order ids and its
+and the deadline, made for printing and handing to the accountant. `--call-script` writes the phone version: the total, the three biggest items, the one
+question to ask, and the deadline line, because most owners call before they write.
+`--letter` writes the dispute itself: a subject line, the amount, each problem with its order ids and its
 sentence, the clause that gives you the right to object, the deadline, and what you are
 asking for, in English or Arabic, as text and as HTML. Pass `--app-address` with the
 support address from the partner portal; the letter leaves a line for it rather than
@@ -225,6 +226,35 @@ semicolon-separated exports) and takes `--map columns.json` when yours are unusu
 
 A tolerance of 1 EGP per order is the default, so rounding does not produce a finding.
 Nothing here talks to the app: it reads the two files you give it.
+
+## Running it every month
+
+Nobody remembers to run an audit on the day a statement arrives. `batch` reads a folder
+where the exports land and does the month on its own:
+
+```
+statements/
+  november-2026.statement.csv
+  november-2026.orders.csv
+  november-2026.meta.json      optional: statement date and remitted total
+  november-2026.bank.csv       optional: the credits from the bank
+```
+
+```bash
+python3 -m menu_margin batch --dir statements --contract contract.json --lang ar
+```
+
+Each month gets its own folder with the report, the findings CSV, the summary sheet and
+the letter, and the folder root gets `trend.html` and `trend.csv` across every month it
+found. A statement with no order log is listed as unpaired rather than skipped in silence,
+because a month that quietly goes missing is the one that costs money.
+
+Point a cron job or a scheduled task at it once a month, a day or two after the statement
+usually lands:
+
+```cron
+0 9 5 * * cd ~/menu-margin && python3 -m menu_margin batch --dir statements --contract contract.json --lang ar
+```
 
 ## Several months at once
 
@@ -321,7 +351,7 @@ thin = dog.
 python3 -m unittest discover -s tests
 ```
 
-203 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
+218 tests cover unit conversion, yield loss, recipe costing, per-channel splits, commission
 base, break-even pricing (including the impossible case), menu engineering quadrants, the
 P&L roll-up, CSV loading, HTML escaping and report rendering, plus statement parsing
 (comma and semicolon files, Arabic-Indic digits, brackets for negatives), business-day
